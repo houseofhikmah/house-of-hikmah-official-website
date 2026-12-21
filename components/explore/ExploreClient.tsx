@@ -32,9 +32,15 @@ export function ExploreClient({
   const fuse = useMemo(
     () =>
       new Fuse(items, {
-        keys: ["title", "seriesTitle", "tags", "overview"],
-        threshold: 0.34,
+        keys: [
+          { name: "title", weight: 0.55 },
+          { name: "seriesTitle", weight: 0.2 },
+          { name: "tags", weight: 0.2 },
+          { name: "overview", weight: 0.05 },
+        ],
+        threshold: 0.22,
         ignoreLocation: true,
+        minMatchCharLength: 2,
       }),
     [items],
   );
@@ -52,23 +58,21 @@ export function ExploreClient({
 
   return (
     <div>
-      <form className="grid gap-3 md:grid-cols-4" onSubmit={(event) => event.preventDefault()}>
-        <label className="md:col-span-2">
-          <span className="mb-1 block text-sm text-[var(--text-muted)]">শিরোনাম বা বিষয় খুঁজুন</span>
+      <form className="explore-toolbar" onSubmit={(event) => event.preventDefault()}>
+        <label>
+          <span>শিরোনাম বা বিষয় খুঁজুন</span>
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="h-12 w-full border border-[var(--border)] bg-[var(--bg-secondary)] px-3 text-[var(--text-primary)]"
             placeholder="যেমন: রজব, আয়াতুল কুরসি…"
             name="q"
           />
         </label>
         <label>
-          <span className="mb-1 block text-sm text-[var(--text-muted)]">সিরিজ</span>
+          <span>সিরিজ</span>
           <select
             value={series}
             onChange={(event) => setSeries(event.target.value)}
-            className="h-12 w-full border border-[var(--border)] bg-[var(--bg-secondary)] px-3"
           >
             <option value="all">সব সিরিজ</option>
             {seriesOptions.map((option) => (
@@ -79,12 +83,11 @@ export function ExploreClient({
           </select>
         </label>
         <label>
-          <span className="mb-1 block text-sm text-[var(--text-muted)]">ধরন ও সাজানো</span>
+          <span>ধরন ও সাজানো</span>
           <div className="grid grid-cols-2 gap-2">
             <select
               value={type}
               onChange={(event) => setType(event.target.value)}
-              className="h-12 border border-[var(--border)] bg-[var(--bg-secondary)] px-2"
             >
               <option value="all">সব</option>
               <option value="long-video">ভিডিও</option>
@@ -93,7 +96,6 @@ export function ExploreClient({
             <select
               value={sort}
               onChange={(event) => setSort(event.target.value)}
-              className="h-12 border border-[var(--border)] bg-[var(--bg-secondary)] px-2"
             >
               <option value="latest">নতুন আগে</option>
               <option value="oldest">পুরোনো আগে</option>
@@ -109,7 +111,7 @@ export function ExploreClient({
       {results.length ? (
         <>
           {results.some((item) => item.type === "long-video") ? (
-            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="media-grid media-grid-landscape mt-6">
               {results
                 .filter((item) => item.type === "long-video")
                 .map((item) => (
@@ -125,7 +127,7 @@ export function ExploreClient({
             </div>
           ) : null}
           {results.some((item) => item.type === "short") ? (
-            <div className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-5">
+            <div className="media-grid media-grid-portrait mt-10">
               {results
                 .filter((item) => item.type === "short")
                 .map((item) => (

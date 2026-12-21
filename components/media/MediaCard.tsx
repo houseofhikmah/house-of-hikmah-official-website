@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { MediaStill } from "@/components/media/MediaStill";
 import { displayTitle, formatDuration } from "@/lib/format";
 
 export function MediaCard({
@@ -22,27 +22,18 @@ export function MediaCard({
 
   return (
     <Link href={href} className={`media-card ${portrait ? "portrait-card" : ""}`}>
-      <div className="relative overflow-hidden bg-[var(--bg-secondary)]">
+      <span className="media-card-still">
         {image ? (
-          <Image
-            src={image}
-            alt=""
-            width={portrait ? 720 : 1280}
-            height={portrait ? 1280 : 720}
-          />
+          <MediaStill src={image} alt="" portrait={portrait} letterboxed={portrait} />
         ) : (
-          <div className="aspect-video bg-[var(--bg-secondary)]" />
+          <span className={portrait ? "still still-portrait" : "still still-landscape"} />
         )}
-        {duration ? (
-          <span className="absolute bottom-2 right-2 bg-[rgba(22,17,12,0.82)] px-1.5 py-0.5 text-xs">
-            {duration}
-          </span>
-        ) : null}
-      </div>
-      <div className="pt-3">
-        <p className="display text-[1.05rem] leading-snug">{label}</p>
-        {meta ? <p className="mt-1 text-sm text-[var(--text-muted)]">{meta}</p> : null}
-      </div>
+        {duration ? <span className="media-card-duration">{duration}</span> : null}
+      </span>
+      <span className="media-card-copy">
+        <span className="display media-card-title">{label}</span>
+        {meta ? <span className="media-card-meta">{meta}</span> : null}
+      </span>
     </Link>
   );
 }

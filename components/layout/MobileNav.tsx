@@ -1,8 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { Menu, X } from "lucide-react";
+
+function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(href);
+}
 
 export function MobileNav({
   links,
@@ -13,6 +19,7 @@ export function MobileNav({
 }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
+  const pathname = usePathname();
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -34,15 +41,13 @@ export function MobileNav({
         {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
       </button>
       {open ? (
-        <div
-          id={panelId}
-          className="fixed inset-x-0 top-[var(--header-h)] bottom-0 z-50 bg-[var(--bg-primary)] px-5 py-6"
-        >
+        <div id={panelId} className="mobile-nav-panel">
           <nav aria-label="মোবাইল নেভিগেশন" className="flex flex-col gap-4">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={isActive(pathname, link.href) ? "page" : undefined}
                 className="display text-2xl no-underline"
                 onClick={() => setOpen(false)}
               >
@@ -50,8 +55,8 @@ export function MobileNav({
               </Link>
             ))}
             {youtubeUrl ? (
-              <a href={youtubeUrl} className="text-[var(--accent)]" rel="noreferrer">
-                YouTube চ্যানেল
+              <a href={youtubeUrl} className="text-[var(--sand)]" rel="noreferrer">
+                ইউটিউব চ্যানেল
               </a>
             ) : null}
           </nav>

@@ -1,5 +1,6 @@
 import { MediaCard } from "@/components/media/MediaCard";
 import { getPublishedShorts, getSeries, getVideo } from "@/lib/content/load";
+import { displayTitle } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
@@ -12,12 +13,14 @@ export default function ShortsPage() {
   const shorts = getPublishedShorts();
 
   return (
-    <div className="wrap-wide py-12">
-      <h1 className="display text-4xl">সংক্ষিপ্ত ভিডিও</h1>
-      <p className="mt-3 max-w-2xl text-[var(--text-secondary)]">
-        এগুলো মূল YouTube প্রকাশনার সংক্ষিপ্ত রূপ। এখানে কোনো স্বয়ংক্রিয় প্লেয়ার নেই।
-      </p>
-      <div className="mt-8 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-5">
+    <div className="wrap-wide pb-16">
+      <div className="page-intro">
+        <h1 className="display">সংক্ষিপ্ত ভিডিও</h1>
+        <p className="page-lead">
+          এগুলো মূল YouTube প্রকাশনার সংক্ষিপ্ত রূপ। এখানে কোনো স্বয়ংক্রিয় প্লেয়ার নেই।
+        </p>
+      </div>
+      <div className="media-grid media-grid-portrait mt-8">
         {shorts.map((short) => {
           const series = short.series ? getSeries(short.series) : undefined;
           const related = short.relatedVideo ? getVideo(short.relatedVideo) : undefined;
@@ -28,7 +31,7 @@ export default function ShortsPage() {
               title={short.title}
               image={short.thumbnail}
               portrait
-              meta={related?.title ?? series?.title}
+              meta={related ? displayTitle(related.title) : series?.title}
             />
           );
         })}

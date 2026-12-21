@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { MediaCard } from "@/components/media/MediaCard";
 import { MediaRail, RailItem } from "@/components/media/MediaRail";
+import { MediaStill } from "@/components/media/MediaStill";
 import { JsonLd } from "@/components/editorial/JsonLd";
 import {
   getArticles,
@@ -13,7 +13,7 @@ import {
   getStudioEntries,
   videosForSeries,
 } from "@/lib/content/load";
-import { displayTitle, formatDateBn } from "@/lib/format";
+import { displayTitle, formatDateBn, formatDuration } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
@@ -23,15 +23,21 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-
 export default function HomePage() {
   const site = getSite();
   const featured = getFeaturedVideo();
   const videos = getPublishedVideos();
+  const latest = featured
+    ? videos.filter((video) => video.slug !== featured.slug)
+    : videos;
   const shorts = getPublishedShorts();
   const series = getPublishedSeries();
   const articles = getArticles();
   const studio = getStudioEntries();
+  const featuredStill = featured?.thumbnail ?? featured?.heroImage ?? null;
+  const featuredSeries = featured?.series
+    ? series.find((item) => item.slug === featured.series)
+    : undefined;
 
   return (
     <>
@@ -46,27 +52,15 @@ export default function HomePage() {
       />
       {featured ? (
         <section className="hero-stage">
-          <div className="wrap-wide grid items-center gap-10 py-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14 lg:py-16">
-            <div className="max-w-xl">
-              {featured.series ? (
-                <p className="mb-4 text-[var(--sand)]">
-                  {series.find((item) => item.slug === featured.series)?.title}
-                </p>
-              ) : null}
-              <h1 className="display text-[clamp(2.15rem,5vw,3.8rem)]">
-                {displayTitle(featured.title)}
-              </h1>
-              {featured.subtitle ? (
-                <p className="mt-4 max-w-lg text-lg text-[var(--text-secondary)]">
-                  {featured.subtitle}
-                </p>
-              ) : null}
+          <div className="wrap-wide hero-grid">
+            <div className="hero-copy">
+              {featuredSeries ? <p className="hero-series">{featuredSeries.title}</p> : null}
+              <h1 className="display hero-title">{displayTitle(featured.title)}</h1>
+              {featured.subtitle ? <p className="hero-subtitle">{featured.subtitle}</p> : null}
               {featured.overview ? (
-                <p className="mt-4 max-w-lg text-[var(--text-muted)]">
-                  {featured.overview.split("\n").find(Boolean)}
-                </p>
+                <p className="hero-overview">{featured.overview.split("\n").find(Boolean)}</p>
               ) : null}
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="hero-actions">
                 <Link href={`/watch/${featured.slug}/`} className="btn btn-primary">
                   এখন দেখুন
                 </Link>
@@ -75,15 +69,12 @@ export default function HomePage() {
                 </Link>
               </div>
             </div>
-            {featured.heroImage ? (
-              <Link href={`/watch/${featured.slug}/`} className="hero-still no-underline">
-                <Image
-                  src={featured.heroImage}
+            {featuredStill ? (
+              <Link href={`/watch/${featured.slug}/`} className="hero-still-link">
+                <MediaStill
+                  src={featuredStill}
                   alt={displayTitle(featured.title)}
-                  width={1280}
-                  height={720}
                   priority
-                  className="aspect-video w-full object-cover"
                 />
               </Link>
             ) : null}
@@ -96,9 +87,9 @@ export default function HomePage() {
         </section>
       )}
 
-      {videos.length ? (
+      {latest.length ? (
         <MediaRail title="সর্বশেষ প্রকাশনা">
-          {videos.map((video) => (
+          {latest.map((video) => (
             <RailItem key={video.slug}>
               <MediaCard
                 href={`/watch/${video.slug}/`}
@@ -115,6 +106,31 @@ export default function HomePage() {
       {series.map((item) => {
         const items = videosForSeries(item.slug);
         if (!items.length) return null;
+        if (items.length === 1) {
+          const video = items[0];
+          const lead = video.overview?.split("\n").find(Boolean);
+          return (
+            <section key={item.slug} className="rail-section">
+              <div className="wrap-wide">
+                <h2 className="display rail-title">{item.title}</h2>
+                <Link href={`/watch/${video.slug}/`} className="series-feature">
+                  {video.thumbnail ? <MediaStill src={video.thumbnail} alt="" /> : null}
+                  <div>
+                    <h3 className="display series-feature-title">{displayTitle(video.title)}</h3>
+                    {video.subtitle ? <p className="series-feature-subtitle">{video.subtitle}</p> : null}
+                    {lead ? <p className="series-feature-lead">{lead}</p> : null}
+                    <p className="series-feature-meta">
+                      {formatDateBn(video.publishedAt)}
+                      {video.durationSeconds ? (
+                        <span>{formatDuration(video.durationSeconds)}</span>
+                      ) : null}
+                    </p>
+                  </div>
+                </Link>
+              </div>
+            </section>
+          );
+        }
         return (
           <MediaRail key={item.slug} title={item.title}>
             {items.map((video) => (
@@ -132,7 +148,7 @@ export default function HomePage() {
       })}
 
       {shorts.length ? (
-        <MediaRail title="সংক্ষিপ্ত শিক্ষা">
+        <MediaRail title="সংক্ষিপ্ত শিক্ষা" portrait>
           {shorts.map((short) => (
             <RailItem key={short.slug} portrait>
               <MediaCard
@@ -149,23 +165,17 @@ export default function HomePage() {
 
       {articles[0] ? (
         <section className="paper section">
-          <div className="wrap grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-            <div>
-              <h2 className="display text-[clamp(2rem,4vw,3.2rem)]">{articles[0].title}</h2>
-              <p className="mt-4 max-w-xl text-lg text-[var(--text-on-paper-muted)]">
-                {articles[0].summary}
-              </p>
+          <div className="wrap editorial-feature">
+            <div className="editorial-lead">
+              <h2 className="display">{articles[0].title}</h2>
+              <p>{articles[0].summary}</p>
               <Link href={`/library/${articles[0].slug}/`} className="btn btn-primary mt-8">
                 নোটটি পড়ুন
               </Link>
             </div>
-            <div className="space-y-6">
+            <div className="editorial-more">
               {articles.slice(1).map((article) => (
-                <Link
-                  key={article.slug}
-                  href={`/library/${article.slug}/`}
-                  className="block border-t border-[var(--border-paper)] pt-5 no-underline"
-                >
+                <Link key={article.slug} href={`/library/${article.slug}/`}>
                   <p className="display text-2xl">{article.title}</p>
                   <p className="mt-2 text-[var(--text-on-paper-muted)]">{article.summary}</p>
                 </Link>
@@ -178,18 +188,16 @@ export default function HomePage() {
       {studio.length ? (
         <section className="section">
           <div className="wrap-wide">
-            <h2 className="display kickerless-title">আমাদের স্টুডিওর ভেতর</h2>
-            <div className="mt-8 grid gap-8 md:grid-cols-2">
-              {studio.map((entry) => (
-                <Link key={entry.slug} href={`/studio/${entry.slug}/`} className="no-underline">
+            <h2 className="display rail-title">আমাদের স্টুডিওর ভেতর</h2>
+            <div className="studio-home mt-8">
+              {studio.map((entry, index) => (
+                <Link
+                  key={entry.slug}
+                  href={`/studio/${entry.slug}/`}
+                  className={index === 0 ? "studio-feature" : "studio-side"}
+                >
                   {entry.cover ? (
-                    <Image
-                      src={entry.cover}
-                      alt=""
-                      width={1280}
-                      height={720}
-                      className="aspect-[16/9] w-full object-cover"
-                    />
+                    <MediaStill src={entry.cover} alt="" />
                   ) : null}
                   <h3 className="display mt-4 text-2xl">{entry.title}</h3>
                   <p className="mt-2 text-[var(--text-secondary)]">{entry.summary}</p>

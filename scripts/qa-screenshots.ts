@@ -27,6 +27,7 @@ async function main() {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     for (const [name, route] of pages) {
       await page.goto(`http://127.0.0.1:4173${route}`, { waitUntil: "networkidle" });
+      await page.waitForTimeout(400);
       await page.screenshot({
         path: path.join(outDir, `${name}-${width}.png`),
         fullPage: true,

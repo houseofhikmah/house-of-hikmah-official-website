@@ -66,7 +66,7 @@ export default async function WatchPage({
             { label: displayTitle(short.title) },
           ]}
         />
-        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,22rem)_1fr]">
+        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,20rem)_1fr]">
           <div className="mx-auto w-full max-w-sm">
             {short.youtubeId ? (
               <VideoFacade
@@ -79,7 +79,7 @@ export default async function WatchPage({
           </div>
           <div>
             <h1 className="display text-4xl">{displayTitle(short.title)}</h1>
-            <p className="mt-3 text-[var(--text-muted)]">
+            <p className="watch-meta">
               {[formatDateBn(short.publishedAt), formatDuration(short.durationSeconds), series?.title]
                 .filter(Boolean)
                 .join(" · ")}
@@ -139,7 +139,7 @@ export default async function WatchPage({
           duration: video.durationSeconds ? `PT${video.durationSeconds}S` : undefined,
         }}
       />
-      <div className="wrap-wide py-8">
+      <div className="wrap-wide watch-hero">
         <Breadcrumbs
           items={[
             { href: "/explore/", label: "ভিডিও" },
@@ -147,20 +147,18 @@ export default async function WatchPage({
             { label: displayTitle(video.title) },
           ]}
         />
-        <div className="mt-6">
+        <div className="mt-5">
           {video.youtubeId ? (
             <VideoFacade
               youtubeId={video.youtubeId}
               title={displayTitle(video.title)}
-              poster={video.heroImage}
+              poster={video.thumbnail ?? video.heroImage}
             />
           ) : null}
         </div>
-        <div id="details" className="mt-8 max-w-4xl">
-          <h1 className="display text-[clamp(2rem,4vw,3.4rem)]">
-            {displayTitle(video.title)}
-          </h1>
-          <p className="mt-3 text-[var(--text-muted)]">
+        <div id="details">
+          <h1 className="display watch-title">{displayTitle(video.title)}</h1>
+          <p className="watch-meta">
             {[formatDateBn(video.publishedAt), formatDuration(video.durationSeconds), series?.title]
               .filter(Boolean)
               .join(" · ")}
@@ -250,7 +248,7 @@ export default async function WatchPage({
       {relatedShorts.length ? (
         <section className="wrap-wide py-12">
           <h2 className="display text-3xl">সম্পর্কিত Shorts</h2>
-          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="media-grid media-grid-portrait mt-6">
             {relatedShorts.map((item) => (
               <MediaCard
                 key={item.slug}
@@ -267,7 +265,7 @@ export default async function WatchPage({
       {relatedVideos.length ? (
         <section className="wrap-wide pb-16">
           <h2 className="display text-3xl">সম্পর্কিত পর্ব</h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="media-grid media-grid-landscape mt-6">
             {relatedVideos.map((item) => (
               <MediaCard
                 key={item.slug}

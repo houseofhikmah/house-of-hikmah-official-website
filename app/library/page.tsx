@@ -20,13 +20,9 @@ export default function LibraryPage() {
           প্রকাশিত ভিডিওর সঙ্গে পড়ার মতো নোট ও সারাংশ। এটি সাধারণ ব্লগ নয়।
         </p>
         {articles.length ? (
-          <div className="mt-10 space-y-8">
+          <div className="library-list">
             {articles.map((article) => (
-              <Link
-                key={article.slug}
-                href={`/library/${article.slug}/`}
-                className="block border-t border-[var(--border-paper)] pt-6 no-underline"
-              >
+              <Link key={article.slug} href={`/library/${article.slug}/`} className="library-item">
                 <p className="text-sm text-[var(--text-on-paper-muted)]">
                   {formatDateBn(article.publishedAt)}
                 </p>

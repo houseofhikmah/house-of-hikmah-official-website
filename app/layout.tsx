@@ -14,12 +14,14 @@ const bengaliSans = Noto_Sans_Bengali({
   subsets: ["bengali"],
   variable: "--font-bn-sans",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 const bengaliSerif = Noto_Serif_Bengali({
   subsets: ["bengali"],
   variable: "--font-bn-serif",
   display: "swap",
+  weight: ["500", "600", "700"],
 });
 
 const arabic = Noto_Naskh_Arabic({

@@ -19,7 +19,7 @@ export function VideoFacade({
 
   if (active) {
     return (
-      <div className={`${portrait ? "aspect-[9/16]" : "aspect-video"} overflow-hidden bg-black`}>
+      <div className={`player-frame ${portrait ? "player-frame-portrait" : ""}`}>
         <iframe
           className="h-full w-full"
           src={youtubeEmbedUrl(youtubeId)}
@@ -32,30 +32,23 @@ export function VideoFacade({
   }
 
   return (
-    <div className={`relative overflow-hidden bg-black ${portrait ? "aspect-[9/16]" : "aspect-video"}`}>
+    <div className={`player-frame ${portrait ? "player-frame-portrait" : ""}`}>
       {poster ? (
         <Image
           src={poster}
           alt=""
           width={portrait ? 720 : 1280}
           height={portrait ? 1280 : 720}
-          className="h-full w-full object-cover"
+          className={portrait ? "still-letterbox" : "player-poster"}
         />
       ) : null}
-      <div className="absolute inset-0 bg-[rgba(22,17,12,0.28)]" />
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-        <button
-          type="button"
-          className="btn btn-primary"
-          onClick={() => setActive(true)}
-        >
+      <div className="player-scrim" />
+      <div className="player-actions">
+        <button type="button" className="play-control" onClick={() => setActive(true)}>
+          <span className="play-control-mark" aria-hidden="true" />
           ভিডিও চালান
         </button>
-        <a
-          href={youtubeWatchUrl(youtubeId)}
-          className="text-sm text-[var(--cream)]"
-          rel="noreferrer"
-        >
+        <a href={youtubeWatchUrl(youtubeId)} className="player-youtube" rel="noreferrer">
           YouTube-এ দেখুন
         </a>
       </div>

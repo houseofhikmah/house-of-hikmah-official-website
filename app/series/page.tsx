@@ -1,6 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
-import { getPublishedSeries, videosForSeries } from "@/lib/content/load";
+import { MediaStill } from "@/components/media/MediaStill";
+import { isLetterboxedShortArtwork } from "@/lib/artwork";
+import { getPublishedSeries, getPublishedShorts, videosForSeries } from "@/lib/content/load";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
@@ -11,26 +12,29 @@ export const metadata = pageMetadata({
 
 export default function SeriesIndexPage() {
   const series = getPublishedSeries();
+  const shortThumbs = getPublishedShorts().map((item) => item.thumbnail);
 
   return (
-    <div className="wrap-wide py-12">
-      <h1 className="display text-4xl">সিরিজ</h1>
-      <div className="mt-10 grid gap-10">
+    <div className="wrap-wide">
+      <div className="page-intro">
+        <h1 className="display">সিরিজ</h1>
+      </div>
+      <div className="series-index">
         {series.map((item) => {
           const count = videosForSeries(item.slug).length;
+          const letterboxed = isLetterboxedShortArtwork(item.artwork, shortThumbs);
           return (
             <Link
               key={item.slug}
               href={`/series/${item.slug}/`}
-              className="grid gap-6 no-underline md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-center"
+              className={letterboxed ? "series-row series-row-portrait" : "series-row"}
             >
               {item.artwork ? (
-                <Image
+                <MediaStill
                   src={item.artwork}
                   alt=""
-                  width={1280}
-                  height={720}
-                  className="aspect-[16/9] w-full object-cover"
+                  portrait={letterboxed}
+                  letterboxed={letterboxed}
                 />
               ) : null}
               <div>

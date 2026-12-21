@@ -1,10 +1,12 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/editorial/Breadcrumbs";
 import { MediaCard } from "@/components/media/MediaCard";
+import { MediaStill } from "@/components/media/MediaStill";
+import { isLetterboxedShortArtwork } from "@/lib/artwork";
 import {
   getArticles,
   getPublishedSeries,
+  getPublishedShorts,
   getSeries,
   getStudioEntries,
   shortsForSeries,
@@ -43,6 +45,10 @@ export default async function SeriesDetailPage({
 
   const videos = videosForSeries(series.slug);
   const shorts = shortsForSeries(series.slug);
+  const letterboxed = isLetterboxedShortArtwork(
+    series.artwork,
+    getPublishedShorts().map((item) => item.thumbnail),
+  );
   const articles = getArticles().filter((article) =>
     article.relatedVideos.some((videoSlug) => videos.some((video) => video.slug === videoSlug)),
   );
@@ -53,21 +59,25 @@ export default async function SeriesDetailPage({
   return (
     <div>
       <section className="hero-stage">
-        <div className="wrap-wide grid items-center gap-10 py-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-          <div className="max-w-xl">
-            <Breadcrumbs items={[{ href: "/series/", label: "সিরিজ" }, { label: series.title }]} />
-            <h1 className="display mt-4 text-[clamp(2.2rem,5vw,3.8rem)]">{series.title}</h1>
-            <p className="mt-4 text-lg text-[var(--text-secondary)]">{series.overview}</p>
-          </div>
-          {series.artwork ? (
-            <Image
+        <div
+          className={`wrap-wide series-hero ${letterboxed ? "series-hero-portrait" : ""}`}
+        >
+          {letterboxed && series.artwork ? (
+            <MediaStill
               src={series.artwork}
               alt=""
-              width={1280}
-              height={720}
-              className="aspect-video w-full object-cover"
+              portrait
+              letterboxed
               priority
             />
+          ) : null}
+          <div className="max-w-xl">
+            <Breadcrumbs items={[{ href: "/series/", label: "সিরিজ" }, { label: series.title }]} />
+            <h1 className="display mt-4 text-[clamp(2.2rem,5vw,3.6rem)]">{series.title}</h1>
+            <p className="mt-4 text-lg text-[var(--text-secondary)]">{series.overview}</p>
+          </div>
+          {!letterboxed && series.artwork ? (
+            <MediaStill src={series.artwork} alt="" priority />
           ) : null}
         </div>
       </section>
@@ -77,10 +87,10 @@ export default async function SeriesDetailPage({
         <p className="mt-3 max-w-3xl text-[var(--text-secondary)]">{series.purpose}</p>
       </section>
 
-      <section className="wrap-wide pb-12">
-        <h2 className="display text-3xl">প্রকাশিত পর্ব</h2>
-        {videos.length ? (
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {videos.length ? (
+        <section className="wrap-wide pb-12">
+          <h2 className="display text-3xl">প্রকাশিত পর্ব</h2>
+          <div className="media-grid media-grid-landscape mt-6">
             {videos.map((video) => (
               <MediaCard
                 key={video.slug}
@@ -91,17 +101,15 @@ export default async function SeriesDetailPage({
               />
             ))}
           </div>
-        ) : (
-          <p className="mt-4 text-[var(--text-secondary)]">
-            এই সংকলনে এখনো কোনো দীর্ঘ ভিডিও প্রকাশিত হয়নি।
-          </p>
-        )}
-      </section>
+        </section>
+      ) : null}
 
       {shorts.length ? (
         <section className="wrap-wide pb-12">
-          <h2 className="display text-3xl">সম্পর্কিত Shorts</h2>
-          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5">
+          <h2 className="display text-3xl">
+            {videos.length ? "সম্পর্কিত Shorts" : "প্রকাশিত Shorts"}
+          </h2>
+          <div className="media-grid media-grid-portrait mt-6">
             {shorts.map((short) => (
               <MediaCard
                 key={short.slug}
@@ -112,6 +120,16 @@ export default async function SeriesDetailPage({
               />
             ))}
           </div>
+        </section>
+      ) : null}
+
+      {!videos.length ? (
+        <section className="wrap-wide pb-12">
+          <p className="max-w-xl text-[var(--text-secondary)]">
+            {shorts.length
+              ? "এই সংকলনে এখনো কোনো দীর্ঘ ভিডিও প্রকাশিত হয়নি।"
+              : "এই সংকলনে এখনো কোনো প্রকাশিত কাজ নেই।"}
+          </p>
         </section>
       ) : null}
 

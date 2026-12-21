@@ -5,19 +5,17 @@ export function SiteFooter() {
   const site = getSite();
 
   return (
-    <footer className="mt-auto border-t border-[var(--border)] bg-[var(--bg-secondary)]">
-      <div className="wrap-wide grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <p className="display text-2xl">{site.nameBn}</p>
-          <p className="latin mt-1 text-sm tracking-[0.16em] text-[var(--text-muted)]">
-            HOUSE OF HIKMAH
-          </p>
-          <p className="mt-3 max-w-md text-[var(--text-secondary)]">{site.missionBn}</p>
-          <p className="mt-4 text-[var(--accent)]">{site.taglineBn}</p>
+    <footer className="site-footer">
+      <div className="wrap-wide site-footer-grid">
+        <div className="footer-brand">
+          <p className="display">{site.nameBn}</p>
+          <p className="brand-lockup-en">House of Hikmah</p>
+          <p className="footer-mission">{site.missionBn}</p>
+          <p className="footer-tagline">{site.taglineBn}</p>
         </div>
         <div>
-          <p className="mb-3 font-semibold">ঘুরে দেখুন</p>
-          <ul className="space-y-2 text-[var(--text-secondary)]">
+          <p className="footer-heading">ঘুরে দেখুন</p>
+          <ul className="footer-list">
             <li><Link href="/explore/">ভিডিও</Link></li>
             <li><Link href="/series/">সিরিজ</Link></li>
             <li><Link href="/shorts/">সংক্ষিপ্ত ভিডিও</Link></li>
@@ -26,8 +24,8 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <p className="mb-3 font-semibold">সম্পাদনা ও নীতি</p>
-          <ul className="space-y-2 text-[var(--text-secondary)]">
+          <p className="footer-heading">সম্পাদনা ও নীতি</p>
+          <ul className="footer-list">
             <li><Link href="/our-process/">আমাদের প্রক্রিয়া</Link></li>
             <li><Link href="/editorial-standards/">সম্পাদকীয় মান</Link></li>
             <li><Link href="/corrections/">সংশোধন</Link></li>
@@ -36,7 +34,7 @@ export function SiteFooter() {
             {site.youtubeChannelUrl ? (
               <li>
                 <a href={site.youtubeChannelUrl} rel="noreferrer">
-                  অফিসিয়াল YouTube চ্যানেল
+                  অফিসিয়াল ইউটিউব চ্যানেল
                 </a>
               </li>
             ) : null}

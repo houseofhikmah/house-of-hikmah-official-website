@@ -43,17 +43,15 @@ export default function ExplorePage() {
   ];
 
   return (
-    <div className="wrap-wide py-12">
-      <h1 className="display text-4xl">ভিডিও খুঁজুন</h1>
-      <p className="mt-3 max-w-2xl text-[var(--text-secondary)]">
-        শিরোনাম, বিষয় বা সিরিজ দিয়ে প্রকাশিত কাজ খুঁজে নিন।
-      </p>
-      <div className="mt-8">
-        <ExploreClient
-          items={items}
-          seriesOptions={series.map((item) => ({ slug: item.slug, title: item.title }))}
-        />
+    <div className="wrap-wide pb-16">
+      <div className="page-intro">
+        <h1 className="display">ভিডিও খুঁজুন</h1>
+        <p className="page-lead">শিরোনাম, বিষয় বা সিরিজ দিয়ে প্রকাশিত কাজ খুঁজে নিন।</p>
       </div>
+      <ExploreClient
+        items={items}
+        seriesOptions={series.map((item) => ({ slug: item.slug, title: item.title }))}
+      />
     </div>
   );
 }
