@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
   title: "সিরিজ",
-  description: "House of Hikmah-এর প্রকাশিত সিরিজ ও সংকলন।",
+  description: "House of Hikmah-এর ধারাবাহিক আয়োজনগুলো।",
   path: "/series/",
 });
 
@@ -17,7 +17,8 @@ export default function SeriesIndexPage() {
   return (
     <div className="wrap-wide">
       <div className="page-intro">
-        <h1 className="display">সিরিজ</h1>
+        <h1 className="display">আমাদের সিরিজ</h1>
+        <p className="page-lead">একেকটি বিষয়কে একটু একটু করে গভীরভাবে জানার ধারাবাহিক আয়োজন।</p>
       </div>
       <div className="series-index">
         {series.map((item) => {
@@ -41,7 +42,7 @@ export default function SeriesIndexPage() {
                 <h2 className="display text-3xl">{item.title}</h2>
                 <p className="mt-3 text-[var(--text-secondary)]">{item.overview}</p>
                 <p className="mt-4 text-sm text-[var(--text-muted)]">
-                  {count ? `${count}টি প্রকাশিত ভিডিও` : "এই সংকলনে এখনো কোনো দীর্ঘ ভিডিও নেই"}
+                  {count ? `${count}টি ভিডিও` : "এই সিরিজে এখনো কোনো বড় ভিডিও নেই"}
                 </p>
               </div>
             </Link>

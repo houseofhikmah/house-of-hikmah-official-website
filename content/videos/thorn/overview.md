@@ -1,7 +1,5 @@
-What seems like a small act to us can carry immense weight with Allah.
+এই ভিডিওটি ইংরেজিতে। বাংলায় এর পরিচয়: পথ থেকে কাঁটা সরানো।
 
-This short cinematic film is inspired by an authentic hadith in which a man removed a thorny branch from the road to prevent harm to others. Allah appreciated his deed and forgave him.
+আমাদের কাছে যা ছোট মনে হয়, আল্লাহর কাছে তার ওজন অনেক বড় হতে পারে। সহিহ হাদিসে এসেছে, এক ব্যক্তি পথে পড়ে থাকা একটি কাঁটাযুক্ত ডাল সরিয়ে দিয়েছিলেন, যাতে অন্যের কষ্ট না হয়। আল্লাহ তাঁর এই কাজ পছন্দ করলেন এবং তাঁকে ক্ষমা করলেন।
 
-Sometimes the greatest deeds are the ones nobody notices.
-
-The Messenger of Allah ﷺ said:
+কখনো সবচেয়ে মূল্যবান কাজ সেটিই, যা কেউ খেয়াল করে না।

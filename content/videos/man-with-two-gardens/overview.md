@@ -1,8 +1,5 @@
-The Man With Two Gardens is a cinematic Islamic short film inspired by Surah Al-Kahf, verses 32–44.
+এই ভিডিওটি ইংরেজিতে। বাংলায় এর পরিচয়: দুই বাগানের মালিক।
 
-This Quranic story tells of a wealthy garden owner who was blessed with abundance, beauty, workers, family, and status. But slowly, his heart changed. What began as gratitude turned into pride. What looked permanent was gone in a moment.
+সূরা আল-কাহফের ৩২ থেকে ৪৪ নম্বর আয়াতে দুই ব্যক্তির উপমা এসেছে। একজনকে দেওয়া হয়েছিল দুটি আঙুরের বাগান, খেজুরগাছ এবং মাঝখানে ফসল। সম্পদ, সৌন্দর্য ও মর্যাদা পেয়েও ধীরে ধীরে তাঁর অন্তর বদলে গেল। কৃতজ্ঞতার জায়গা নিল অহংকার। যা স্থায়ী মনে হয়েছিল, তা এক মুহূর্তেই শেষ হয়ে গেল।
 
-Inspired by the powerful parable in Surah Al-Kahf, this film reflects on wealth, arrogance, gratitude, and how easily a blessing can become a test. Allah mentions the example of two men, one of whom was given two gardens of grapevines, surrounded by palm trees, with crops between them.
-
-This story is not only about a garden.
-It is about the heart.
+এই গল্প শুধু একটি বাগান নিয়ে নয়। এটি অন্তর নিয়ে—সম্পদ কীভাবে পরীক্ষা হয়ে উঠতে পারে, এবং কৃতজ্ঞতা কেন এত জরুরি। মূল পাঠের জন্য কুরআন ও নির্ভরযোগ্য তাফসির দেখাই সবচেয়ে নিরাপদ।

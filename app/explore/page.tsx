@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
   title: "ভিডিও খুঁজুন",
-  description: "House of Hikmah-এর প্রকাশিত ভিডিও ও Shorts খুঁজে দেখুন।",
+  description: "House of Hikmah-এর প্রকাশিত ভিডিও ও ছোট শিক্ষামূলক ভিডিও খুঁজে দেখুন।",
   path: "/explore/",
 });
 
@@ -19,6 +19,8 @@ export default function ExplorePage() {
     ...getPublishedVideos().map((video) => ({
       slug: video.slug,
       title: video.title,
+      websiteTitle: video.websiteTitle,
+      language: video.language,
       series: video.series,
       seriesTitle: video.series ? seriesTitle[video.series] ?? null : null,
       type: "long-video" as const,
@@ -31,6 +33,8 @@ export default function ExplorePage() {
     ...getPublishedShorts().map((short) => ({
       slug: short.slug,
       title: short.title,
+      websiteTitle: short.websiteTitle,
+      language: short.language,
       series: short.series,
       seriesTitle: short.series ? seriesTitle[short.series] ?? null : null,
       type: "short" as const,
@@ -46,7 +50,7 @@ export default function ExplorePage() {
     <div className="wrap-wide pb-16">
       <div className="page-intro">
         <h1 className="display">ভিডিও খুঁজুন</h1>
-        <p className="page-lead">শিরোনাম, বিষয় বা সিরিজ দিয়ে প্রকাশিত কাজ খুঁজে নিন।</p>
+        <p className="page-lead">শিরোনাম, বিষয় বা সিরিজ দিয়ে আপনার পছন্দের ভিডিও খুঁজে নিন।</p>
       </div>
       <ExploreClient
         items={items}

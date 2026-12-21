@@ -31,7 +31,7 @@ npm run check
 
 Published content lives in `content/`. Drafts are excluded from the production build.
 
-See `docs/CONTENT_GUIDE.md` and `docs/CONTENT_IMPORT_CHECKLIST.md`.
+See `docs/CONTENT_GUIDE.md`, `docs/CONTENT_IMPORT_CHECKLIST.md`, and `docs/EDITORIAL_STYLE_GUIDE.md`.
 
 ## Deployment
 

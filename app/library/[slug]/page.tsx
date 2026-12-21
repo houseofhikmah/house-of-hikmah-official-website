@@ -3,7 +3,7 @@ import { Breadcrumbs } from "@/components/editorial/Breadcrumbs";
 import { JsonLd } from "@/components/editorial/JsonLd";
 import { MarkdownBody } from "@/components/editorial/MarkdownBody";
 import { getArticle, getArticles, getVideo } from "@/lib/content/load";
-import { displayTitle, formatDateBn } from "@/lib/format";
+import { formatDateBn, siteTitle } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 function TableOfContents({ content }: { content: string }) {
@@ -14,7 +14,7 @@ function TableOfContents({ content }: { content: string }) {
   if (headings.length < 2) return null;
   return (
     <nav aria-label="সূচি" className="mt-8 max-w-[var(--measure)]">
-      <p className="font-semibold">এই নোটে যা আছে</p>
+      <p className="font-semibold">এই লেখায় যা আছে</p>
       <ol className="mt-2 list-decimal space-y-1 ps-5">
         {headings.map((heading) => (
           <li key={heading}>
@@ -69,7 +69,7 @@ export default async function ArticlePage({
       />
       <div className="wrap py-12">
         <Breadcrumbs
-          items={[{ href: "/library/", label: "জ্ঞানভাণ্ডার" }, { label: article.title }]}
+          items={[{ href: "/library/", label: "পড়ার জায়গা" }, { label: article.title }]}
         />
         <h1 className="display mt-5 text-[clamp(2rem,4vw,3.3rem)]">{article.title}</h1>
         <p className="mt-3 text-[var(--text-on-paper-muted)]">
@@ -77,7 +77,7 @@ export default async function ArticlePage({
         </p>
         {article.sources.length ? (
           <p className="mt-3 text-sm text-[var(--text-on-paper-muted)]">
-            সূত্র এই নোটের শেষে ও মূল ভিডিওর পাতায় রাখা হয়েছে।
+            তথ্যসূত্র এই লেখার শেষে এবং মূল ভিডিওর পাতায় রাখা হয়েছে।
           </p>
         ) : null}
         <TableOfContents content={article.body} />
@@ -86,7 +86,7 @@ export default async function ArticlePage({
         </div>
         {article.sources.length ? (
           <section className="mt-10">
-            <h2 className="display text-2xl">সূত্র</h2>
+            <h2 className="display text-2xl">তথ্যসূত্র</h2>
             <ul className="mt-3 space-y-2">
               {article.sources.map((source) => (
                 <li key={source}>{source}</li>
@@ -96,13 +96,13 @@ export default async function ArticlePage({
         ) : null}
         {article.relatedVideos.length ? (
           <div className="mt-10">
-            <h2 className="display text-2xl">সম্পর্কিত ভিডিও</h2>
+            <h2 className="display text-2xl">এই বিষয়ের ভিডিও</h2>
             <ul className="mt-3 space-y-2">
               {article.relatedVideos.map((videoSlug) => {
                 const video = getVideo(videoSlug);
                 return video ? (
                   <li key={videoSlug}>
-                    <a href={`/watch/${video.slug}/`}>{displayTitle(video.title)}</a>
+                    <a href={`/watch/${video.slug}/`}>{siteTitle(video.title, video.websiteTitle)}</a>
                   </li>
                 ) : null;
               })}

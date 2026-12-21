@@ -14,27 +14,27 @@ export function SiteFooter() {
           <p className="footer-tagline">{site.taglineBn}</p>
         </div>
         <div>
-          <p className="footer-heading">ঘুরে দেখুন</p>
+          <p className="footer-heading">দেখুন ও পড়ুন</p>
           <ul className="footer-list">
             <li><Link href="/explore/">ভিডিও</Link></li>
             <li><Link href="/series/">সিরিজ</Link></li>
-            <li><Link href="/shorts/">সংক্ষিপ্ত ভিডিও</Link></li>
-            <li><Link href="/library/">জ্ঞানভাণ্ডার</Link></li>
-            <li><Link href="/studio/">স্টুডিও</Link></li>
+            <li><Link href="/shorts/">এক মিনিটের শিক্ষা</Link></li>
+            <li><Link href="/library/">পড়ার জায়গা</Link></li>
+            <li><Link href="/studio/">নির্মাণের নেপথ্যে</Link></li>
           </ul>
         </div>
         <div>
-          <p className="footer-heading">সম্পাদনা ও নীতি</p>
+          <p className="footer-heading">আমাদের নীতিমালা</p>
           <ul className="footer-list">
-            <li><Link href="/our-process/">আমাদের প্রক্রিয়া</Link></li>
-            <li><Link href="/editorial-standards/">সম্পাদকীয় মান</Link></li>
-            <li><Link href="/corrections/">সংশোধন</Link></li>
+            <li><Link href="/our-process/">যেভাবে আমরা কাজ করি</Link></li>
+            <li><Link href="/editorial-standards/">আমাদের নীতিমালা</Link></li>
+            <li><Link href="/corrections/">ভুল পেলে জানাবেন</Link></li>
             <li><Link href="/privacy/">গোপনীয়তা</Link></li>
             <li><Link href="/about/">আমাদের সম্পর্কে</Link></li>
             {site.youtubeChannelUrl ? (
               <li>
                 <a href={site.youtubeChannelUrl} rel="noreferrer">
-                  অফিসিয়াল ইউটিউব চ্যানেল
+                  ইউটিউব চ্যানেল
                 </a>
               </li>
             ) : null}

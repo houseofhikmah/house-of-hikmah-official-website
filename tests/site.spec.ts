@@ -42,7 +42,7 @@ test("navigation and search work", async ({ page }) => {
   await page.getByLabel("শিরোনাম বা বিষয় খুঁজুন").fill("রজব");
   await expect(page.getByText("রজব মাসের ফজিলত ও করণীয়")).toBeVisible();
   await page.getByLabel("শিরোনাম বা বিষয় খুঁজুন").fill("zzzz-no-match");
-  await expect(page.getByText("এই খোঁজে কোনো প্রকাশিত কাজ পাওয়া যায়নি")).toBeVisible();
+  await expect(page.getByText("এই খোঁজে কোনো ভিডিও পাওয়া যায়নি")).toBeVisible();
 });
 
 test("series filter works", async ({ page }) => {
@@ -61,7 +61,7 @@ test("video facade loads on click", async ({ page }) => {
 
 test("related shorts appear on the Rajab episode", async ({ page }) => {
   await page.goto("/watch/virtues-of-rajab/");
-  await expect(page.getByRole("heading", { name: "সম্পর্কিত Shorts" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "সম্পর্কিত ছোট ভিডিও" })).toBeVisible();
 });
 
 test("markdown article renders", async ({ page }) => {
@@ -78,7 +78,7 @@ test("mobile menu opens", async ({ page }) => {
 
 test("carousel controls are keyboard reachable", async ({ page }) => {
   await page.goto("/");
-  const next = page.getByRole("button", { name: "সর্বশেষ প্রকাশনা — পরেরগুলো" });
+  const next = page.getByRole("button", { name: "নতুন যা এসেছে — পরেরগুলো" });
   await next.focus();
   await expect(next).toBeFocused();
 });

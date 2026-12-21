@@ -4,8 +4,8 @@ import { getStudioEntries } from "@/lib/content/load";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
-  title: "আমাদের স্টুডিও",
-  description: "House of Hikmah-এর প্রকাশিত নির্মাণ ও সম্পাদনা নোট।",
+  title: "নির্মাণের নেপথ্যে",
+  description: "একটি ভিডিওর পেছনের কাজ—তথ্য খোঁজা, দৃশ্য তৈরি এবং সৃজনশীল সিদ্ধান্ত।",
   path: "/studio/",
 });
 
@@ -15,9 +15,9 @@ export default function StudioPage() {
   return (
     <div className="wrap-wide pb-16">
       <div className="page-intro">
-        <h1 className="display">আমাদের স্টুডিও</h1>
+        <h1 className="display">নির্মাণের নেপথ্যে</h1>
         <p className="page-lead">
-          এখানে কেবল প্রকাশ্য নথি থেকে নেওয়া নির্মাণ-নোট রাখা হয়েছে। অপ্রকাশিত খসড়া এখানে নেই।
+          পর্দায় কয়েক মিনিটের একটি ভিডিও। তার পেছনে থাকে বিষয় বেছে নেওয়া, তথ্য খোঁজা, গল্প সাজানো এবং দৃশ্য তৈরি। সেই কাজের কিছু অংশ এখানে তুলে ধরা হয়েছে।
         </p>
       </div>
       <div className="studio-home mt-10">

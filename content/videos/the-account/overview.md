@@ -1,7 +1,5 @@
-A wealthy man used to lend money to people. But when someone couldn't repay him, he gave his servant an unusual instruction:
+এই ভিডিওটি ইংরেজিতে। বাংলায় এর পরিচয়: ঋণ ক্ষমা ও নিজের হিসাব।
 
-Show them leniency.
+এক ধনী ব্যক্তি মানুষকে ঋণ দিতেন। কেউ শোধ করতে না পারলে তিনি কর্মচারীকে বলতেন, তাদের প্রতি নরম হতে। তিনি আশা করতেন, অন্যের ভুল ক্ষমা করলে আল্লাহও হয়তো তাঁর ভুল ক্ষমা করবেন।
 
-He hoped that by overlooking the debts of others, Allah might overlook his own faults.
-
-This short cinematic story is based on an authentic hadith narrated in Sahih Muslim 1562a and also reported in Sahih al-Bukhari.
+সহিহ মুসলিমের বর্ণনায় এসেছে, যখন তিনি আল্লাহর সঙ্গে সাক্ষাৎ করলেন, আল্লাহ তাঁর ভুলগুলো উপেক্ষা করলেন। এই ছোট গল্প ক্ষমা, সহনশীলতা এবং নিজের আমলের হিসাব নিয়ে।

@@ -1,6 +1,6 @@
-## প্রকাশিত তথ্যসূত্র
+## এই ভিডিওর তথ্যসূত্র
 
-এই তালিকা ভিডিওর প্রকাশিত বিবরণ থেকে নেওয়া। নতুন কোনো সূত্র এখানে যোগ করা হয়নি।
+ভিডিওর সঙ্গে যে সূত্রগুলো জানানো হয়েছে, সেগুলো এখানে রাখা হয়েছে।
 
-- This short cinematic story is based on an authentic hadith narrated in Sahih Muslim 1562a and also reported in Sahih al-Bukhari.
-- — Sahih Muslim 1562a
+- সহিহ মুসলিম ১৫৬২ক
+- ভিডিওর বিবরণে বলা হয়েছে, বর্ণনাটি সহিহ আল-বুখারিতেও এসেছে

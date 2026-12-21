@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { MediaStill } from "@/components/media/MediaStill";
-import { displayTitle, formatDuration } from "@/lib/format";
+import { formatDuration, siteTitle } from "@/lib/format";
 
 export function MediaCard({
   href,
   title,
+  websiteTitle,
   image,
   meta,
   durationSeconds,
@@ -12,13 +13,14 @@ export function MediaCard({
 }: {
   href: string;
   title: string;
+  websiteTitle?: string | null;
   image: string | null;
   meta?: string | null;
   durationSeconds?: number | null;
   portrait?: boolean;
 }) {
   const duration = formatDuration(durationSeconds ?? null);
-  const label = displayTitle(title);
+  const label = siteTitle(title, websiteTitle);
 
   return (
     <Link href={href} className={`media-card ${portrait ? "portrait-card" : ""}`}>

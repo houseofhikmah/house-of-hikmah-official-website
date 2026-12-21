@@ -1,7 +1,5 @@
-Mercy is a cinematic AI-generated short film inspired by an authentic hadith narrated in Sahih al-Bukhari (Hadith 3321) and Sahih Muslim.
+এই ভিডিওটি ইংরেজিতে। বাংলায় এর পরিচয়: একটি তৃষ্ণার্ত কুকুর ও একটি দয়ার কাজ।
 
-A thirsty dog...
+একটি তৃষ্ণার্ত কুকুর, একজন সাধারণ নারী, আর এমন একটি দয়ার কাজ যা মানুষের চোখে ছোট হলেও আল্লাহর কাছে বড়। সহিহ বুখারি ও সহিহ মুসলিমের এই বর্ণনা মনে করিয়ে দেয়, সবচেয়ে বড় আমল সবসময় মানুষের সামনে করা আমল নয়; অনেক সময় সেটি আল্লাহই দেখেন।
 
-An ordinary woman...
-
-One simple act of compassion that changed her eternity.
+এই একই হাদিসের শিক্ষা নিয়ে বাংলায় আরেকটি ভিডিও আছে: তৃষ্ণার্ত কুকুরের গল্প। দুটি ভিডিওর ভাষা ও উপস্থাপন আলাদা।

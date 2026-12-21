@@ -32,3 +32,5 @@ npm run build
 ```
 
 Do not invent missing fields. Omit optional sections instead.
+
+Before writing public titles, overviews, articles, or production notes, follow `docs/EDITORIAL_STYLE_GUIDE.md` and `.cursor/skills/house-of-hikmah-bengali-editor/SKILL.md`. Do not paste YouTube descriptions unchanged.

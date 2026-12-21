@@ -4,8 +4,8 @@ import { formatDateBn } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
-  title: "জ্ঞানভাণ্ডার",
-  description: "House of Hikmah-এর প্রকাশিত পাঠনোটি ও সারাংশ।",
+  title: "পড়ার জায়গা",
+  description: "ভিডিওর বাইরেও জানার আছে অনেক কিছু—তথ্যসূত্র, বিস্তারিত আলোচনা এবং নির্বাচিত লেখা।",
   path: "/library/",
 });
 
@@ -15,9 +15,9 @@ export default function LibraryPage() {
   return (
     <div className="paper min-h-[70vh]">
       <div className="wrap py-14">
-        <h1 className="display text-4xl">জ্ঞানভাণ্ডার</h1>
+        <h1 className="display text-4xl">পড়ার জায়গা</h1>
         <p className="mt-3 max-w-2xl text-[var(--text-on-paper-muted)]">
-          প্রকাশিত ভিডিওর সঙ্গে পড়ার মতো নোট ও সারাংশ। এটি সাধারণ ব্লগ নয়।
+          কোনো বিষয় আরও গভীরভাবে জানতে চান? ভিডিওর সঙ্গে যুক্ত তথ্যসূত্র, বিস্তারিত আলোচনা এবং নির্বাচিত লেখা এখানে পাবেন।
         </p>
         {articles.length ? (
           <div className="library-list">
@@ -32,7 +32,7 @@ export default function LibraryPage() {
             ))}
           </div>
         ) : (
-          <p className="mt-10">এখনো কোনো পাঠ প্রকাশিত হয়নি।</p>
+          <p className="mt-10">এখনো কোনো লেখা প্রকাশিত হয়নি।</p>
         )}
       </div>
     </div>

@@ -1,5 +1,3 @@
-He had only few coins left. Then the man who came to collect his debt appeared at his door.
+এই ছোট ভিডিওটি ইংরেজিতে। ঋণ আদায়কারী শেষ কয়েকটি মুদ্রার দিকে তাকালেন, তারপর চলে গেলেন। কেন?
 
-But the debt collector had been given one unusual instruction…
-
-Watch the full short film: THE ACCOUNT through the related video.
+পুরো গল্প ইংরেজি ভিডিও The Account-এ আছে। সূত্র: সহিহ মুসলিম ১৫৬২ক।

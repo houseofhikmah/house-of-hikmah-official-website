@@ -19,6 +19,14 @@ export function displayTitle(title: string) {
   return parts.slice(0, 2).join(" — ");
 }
 
+export function siteTitle(title: string, websiteTitle?: string | null) {
+  return websiteTitle?.trim() || displayTitle(title);
+}
+
+export function languageLabel(language: "bn" | "en" | undefined) {
+  return language === "en" ? "ইংরেজি ভিডিও" : null;
+}
+
 export function formatDuration(seconds: number | null | undefined) {
   if (!seconds) return null;
   const mins = Math.floor(seconds / 60);

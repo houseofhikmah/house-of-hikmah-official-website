@@ -1,5 +1,3 @@
-He had only four coins left. Then the man who came to collect his debt appeared at his door.
+এই ছোট ভিডিওটি ইংরেজিতে। এক ব্যক্তির কাছে মাত্র কয়েকটি মুদ্রা বাকি ছিল। তখন ঋণ আদায় করতে একজন তাঁর দরজায় এলেন। কিন্তু ঋণ আদায়কারীকে একটি অস্বাভাবিক নির্দেশ দেওয়া হয়েছিল।
 
-But the debt collector had been given one unusual instruction…
-
-Watch the full short film: THE ACCOUNT through the related video.
+পুরো গল্প ইংরেজি ভিডিও The Account-এ আছে। সূত্র: সহিহ মুসলিম ১৫৬২ক।

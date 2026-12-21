@@ -1,11 +1,13 @@
 ---
 name: house-of-hikmah-website-publisher
-description: Publish or update a House of Hikmah episode on the static website from a Remotion production folder. Use when adding a video, Short, metadata, research notes, or approved stills. Never fabricate missing production evidence.
+description: Publish or update a House of Hikmah episode on the static website from a Remotion production folder. Use when adding a video, Short, metadata, research notes, or approved stills. Follow the Bengali editor skill before writing public copy. Never fabricate missing production evidence.
 ---
 
 # House of Hikmah website publisher
 
 This skill is portable. Point it at a local checkout of the website repository.
+
+Before writing any public-facing title, overview, article, or production note, follow `.cursor/skills/house-of-hikmah-bengali-editor/SKILL.md` and `docs/EDITORIAL_STYLE_GUIDE.md`.
 
 ## Inputs
 
@@ -20,19 +22,21 @@ This skill is portable. Point it at a local checkout of the website repository.
 3. Read the approved script and human contribution records if they exist.
 4. Extract references that are actually present.
 5. Identify approved visual assets.
-6. Create or update `content/videos/<slug>/metadata.json`.
-7. Create or update Markdown files that have real content.
-8. Copy approved optimized images into `public/thumbnails/` or `public/production/`.
-9. Associate related Shorts only when those Shorts exist.
-10. Run `npm run validate:content`.
-11. Run `npm run build`.
-12. Summarize created and updated files.
-13. Prepare a Git commit only when asked.
-14. Push only when explicitly authorized.
+6. Run the Bengali editor skill on every public-facing sentence.
+7. Create or update `content/videos/<slug>/metadata.json`. Keep the original YouTube title. Add `websiteTitle` only when a clearer display title is needed and does not misrepresent the video.
+8. Set `language` to `en` for English-language videos and Shorts. Write a Bengali introduction for Bengali-speaking visitors.
+9. Create or update Markdown files that have real content. Do not paste the YouTube description unchanged.
+10. Copy approved optimized images into `public/thumbnails/` or `public/production/`.
+11. Associate related Shorts only when those Shorts exist.
+12. Run `npm run validate:content`.
+13. Run `npm run build`.
+14. Summarize created and updated files.
+15. Prepare a Git commit only when asked.
+16. Push only when explicitly authorized.
 
 ## Idempotence
 
-Use the existing slug. Updating an episode must not create a second folder.
+Use the existing slug. Updating an episode must not create a second folder. Do not regenerate editorial overviews from raw YouTube descriptions if a reviewed overview already exists.
 
 ## Missing information
 
@@ -45,3 +49,4 @@ If a YouTube ID, date, thumbnail, source, or human contribution is missing, repo
 - Personal details
 - Unapproved assets
 - Unpublished source materials
+- Unreviewed AI-translated Bengali

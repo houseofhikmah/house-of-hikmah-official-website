@@ -9,7 +9,7 @@ Read `DESIGN.md` before changing UI.
 
 ## Brand
 
-Independent Bengali educational media studio. The site is a digital home for published films, Shorts, and reading notes.
+Independent Bengali educational media initiative. The site is a digital home for published films, short lessons, and reading notes. Public copy follows `docs/EDITORIAL_STYLE_GUIDE.md`.
 
 ## Visual identity
 

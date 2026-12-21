@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
   title: "আমাদের সম্পর্কে",
-  description: "House of Hikmah সম্পর্কে যাচাইকৃত পরিচিতি।",
+  description: "জানার আগ্রহ থেকেই House of Hikmah-এর যাত্রা।",
   path: "/about/",
 });
 

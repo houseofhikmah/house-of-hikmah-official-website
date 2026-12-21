@@ -1,0 +1,13 @@
+---
+description: Keep House of Hikmah public copy in natural Bengali editorial voice
+alwaysApply: true
+---
+
+# Editorial language
+
+- Follow `docs/EDITORIAL_STYLE_GUIDE.md` and `.cursor/skills/house-of-hikmah-bengali-editor/SKILL.md` for all public-facing copy.
+- Write for ordinary Bengali-speaking visitors. Do not write for auditors, developers, or algorithms.
+- Do not paste YouTube descriptions unchanged onto the website.
+- Preserve religious meaning and verified sources. Flag unsupported claims instead of inventing details.
+- Keep English video titles. Label English videos clearly and add a Bengali introduction.
+- Do not create empty categories for visual completeness.

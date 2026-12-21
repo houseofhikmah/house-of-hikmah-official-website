@@ -13,13 +13,13 @@ import {
   getStudioEntries,
   videosForSeries,
 } from "@/lib/content/load";
-import { displayTitle, formatDateBn, formatDuration } from "@/lib/format";
+import { formatDateBn, formatDuration, languageLabel, siteTitle } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
   title: "হাউস অব হিকমাহ",
   description:
-    "House of Hikmah-এর প্রকাশিত শিক্ষামূলক ভিডিও, সিরিজ ও পাঠনোটি।",
+    "কুরআনের গল্প, সহিহ হাদিসের শিক্ষা, ইসলামের ইতিহাস এবং জীবনের গুরুত্বপূর্ণ প্রশ্নগুলোকে সহজ ভাষায় জানার একটি ছোট্ট উদ্যোগ।",
   path: "/",
 });
 
@@ -35,9 +35,9 @@ export default function HomePage() {
   const articles = getArticles();
   const studio = getStudioEntries();
   const featuredStill = featured?.thumbnail ?? featured?.heroImage ?? null;
-  const featuredSeries = featured?.series
-    ? series.find((item) => item.slug === featured.series)
-    : undefined;
+  const featuredTitle = featured
+    ? siteTitle(featured.title, featured.websiteTitle)
+    : null;
 
   return (
     <>
@@ -54,18 +54,17 @@ export default function HomePage() {
         <section className="hero-stage">
           <div className="wrap-wide hero-grid">
             <div className="hero-copy">
-              {featuredSeries ? <p className="hero-series">{featuredSeries.title}</p> : null}
-              <h1 className="display hero-title">{displayTitle(featured.title)}</h1>
-              {featured.subtitle ? <p className="hero-subtitle">{featured.subtitle}</p> : null}
+              <p className="hero-series">{site.taglineBn}</p>
+              <h1 className="display hero-title">{featuredTitle}</h1>
               {featured.overview ? (
                 <p className="hero-overview">{featured.overview.split("\n").find(Boolean)}</p>
               ) : null}
               <div className="hero-actions">
                 <Link href={`/watch/${featured.slug}/`} className="btn btn-primary">
-                  এখন দেখুন
+                  ভিডিওটি দেখুন
                 </Link>
                 <Link href={`/watch/${featured.slug}/#details`} className="btn btn-ghost">
-                  পর্বের বিবরণ
+                  বিস্তারিত জানুন
                 </Link>
               </div>
             </div>
@@ -73,7 +72,7 @@ export default function HomePage() {
               <Link href={`/watch/${featured.slug}/`} className="hero-still-link">
                 <MediaStill
                   src={featuredStill}
-                  alt={displayTitle(featured.title)}
+                  alt={featuredTitle ?? ""}
                   priority
                 />
               </Link>
@@ -88,19 +87,33 @@ export default function HomePage() {
       )}
 
       {latest.length ? (
-        <MediaRail title="সর্বশেষ প্রকাশনা">
+        <MediaRail title="নতুন যা এসেছে">
           {latest.map((video) => (
             <RailItem key={video.slug}>
               <MediaCard
                 href={`/watch/${video.slug}/`}
                 title={video.title}
+                websiteTitle={video.websiteTitle}
                 image={video.thumbnail}
                 durationSeconds={video.durationSeconds}
-                meta={formatDateBn(video.publishedAt)}
+                meta={[languageLabel(video.language), formatDateBn(video.publishedAt)]
+                  .filter(Boolean)
+                  .join(" · ")}
               />
             </RailItem>
           ))}
         </MediaRail>
+      ) : null}
+
+      {series.length ? (
+        <section className="rail-section">
+          <div className="wrap-wide">
+            <h2 className="display rail-title">একটি গল্প, অনেকগুলো শিক্ষা</h2>
+            <p className="mt-3 max-w-2xl text-[var(--text-secondary)]">
+              আমাদের ধারাবাহিক আয়োজনগুলোতে একেকটি বিষয়কে একটু একটু করে গভীরভাবে জানার চেষ্টা করি।
+            </p>
+          </div>
+        </section>
       ) : null}
 
       {series.map((item) => {
@@ -116,7 +129,9 @@ export default function HomePage() {
                 <Link href={`/watch/${video.slug}/`} className="series-feature">
                   {video.thumbnail ? <MediaStill src={video.thumbnail} alt="" /> : null}
                   <div>
-                    <h3 className="display series-feature-title">{displayTitle(video.title)}</h3>
+                    <h3 className="display series-feature-title">
+                      {siteTitle(video.title, video.websiteTitle)}
+                    </h3>
                     {video.subtitle ? <p className="series-feature-subtitle">{video.subtitle}</p> : null}
                     {lead ? <p className="series-feature-lead">{lead}</p> : null}
                     <p className="series-feature-meta">
@@ -138,8 +153,10 @@ export default function HomePage() {
                 <MediaCard
                   href={`/watch/${video.slug}/`}
                   title={video.title}
+                  websiteTitle={video.websiteTitle}
                   image={video.thumbnail}
                   durationSeconds={video.durationSeconds}
+                  meta={languageLabel(video.language)}
                 />
               </RailItem>
             ))}
@@ -148,15 +165,17 @@ export default function HomePage() {
       })}
 
       {shorts.length ? (
-        <MediaRail title="সংক্ষিপ্ত শিক্ষা" portrait>
+        <MediaRail title="এক মিনিটের শিক্ষা" portrait>
           {shorts.map((short) => (
             <RailItem key={short.slug} portrait>
               <MediaCard
                 href={`/watch/${short.slug}/`}
                 title={short.title}
+                websiteTitle={short.websiteTitle}
                 image={short.thumbnail}
                 durationSeconds={short.durationSeconds}
                 portrait
+                meta={languageLabel(short.language)}
               />
             </RailItem>
           ))}
@@ -167,10 +186,13 @@ export default function HomePage() {
         <section className="paper section">
           <div className="wrap editorial-feature">
             <div className="editorial-lead">
-              <h2 className="display">{articles[0].title}</h2>
+              <p className="text-sm text-[var(--text-on-paper-muted)]">পড়ার জায়গা</p>
+              <h2 className="display mt-2">ভিডিওর বাইরেও জানার আছে অনেক কিছু</h2>
+              <p>কোনো বিষয় আরও গভীরভাবে জানতে চান? ভিডিওর সঙ্গে যুক্ত তথ্যসূত্র, বিস্তারিত আলোচনা এবং নির্বাচিত লেখা এখানে পাবেন।</p>
+              <h3 className="display mt-8 text-2xl">{articles[0].title}</h3>
               <p>{articles[0].summary}</p>
               <Link href={`/library/${articles[0].slug}/`} className="btn btn-primary mt-8">
-                নোটটি পড়ুন
+                বিস্তারিত পড়ুন
               </Link>
             </div>
             <div className="editorial-more">
@@ -188,7 +210,10 @@ export default function HomePage() {
       {studio.length ? (
         <section className="section">
           <div className="wrap-wide">
-            <h2 className="display rail-title">আমাদের স্টুডিওর ভেতর</h2>
+            <h2 className="display rail-title">একটি ভিডিওর পেছনের গল্প</h2>
+            <p className="mt-3 max-w-2xl text-[var(--text-secondary)]">
+              পর্দায় কয়েক মিনিটের একটি ভিডিও। তার পেছনে থাকে বিষয় বেছে নেওয়া, তথ্য খোঁজা, গল্প সাজানো এবং অনেক ছোট ছোট সিদ্ধান্ত।
+            </p>
             <div className="studio-home mt-8">
               {studio.map((entry, index) => (
                 <Link

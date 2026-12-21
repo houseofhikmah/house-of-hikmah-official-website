@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const publicationStatusSchema = z.enum(["draft", "published"]);
 export const contentTypeSchema = z.enum(["long-video", "short"]);
+export const contentLanguageSchema = z.enum(["bn", "en"]);
 
 const youtubeIdSchema = z
   .string()
@@ -44,8 +45,9 @@ export const videoMetadataSchema = z.object({
   id: z.string(),
   slug: z.string(),
   title: z.string(),
+  websiteTitle: z.string().nullable().optional(),
   subtitle: z.string().nullable(),
-  language: z.literal("bn"),
+  language: contentLanguageSchema,
   series: z.string().nullable(),
   episode: z.number().int().nullable(),
   type: contentTypeSchema,
@@ -66,7 +68,8 @@ export const shortMetadataSchema = z.object({
   id: z.string(),
   slug: z.string(),
   title: z.string(),
-  language: z.literal("bn"),
+  websiteTitle: z.string().nullable().optional(),
+  language: contentLanguageSchema,
   series: z.string().nullable(),
   relatedVideo: z.string().nullable(),
   youtubeId: youtubeIdSchema.nullable(),

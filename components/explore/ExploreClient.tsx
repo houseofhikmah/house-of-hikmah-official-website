@@ -7,6 +7,8 @@ import { MediaCard } from "@/components/media/MediaCard";
 export type ExploreItem = {
   slug: string;
   title: string;
+  websiteTitle?: string | null;
+  language?: "bn" | "en";
   series: string | null;
   seriesTitle: string | null;
   type: "long-video" | "short";
@@ -33,7 +35,8 @@ export function ExploreClient({
     () =>
       new Fuse(items, {
         keys: [
-          { name: "title", weight: 0.55 },
+          { name: "title", weight: 0.4 },
+          { name: "websiteTitle", weight: 0.25 },
           { name: "seriesTitle", weight: 0.2 },
           { name: "tags", weight: 0.2 },
           { name: "overview", weight: 0.05 },
@@ -91,7 +94,7 @@ export function ExploreClient({
             >
               <option value="all">সব</option>
               <option value="long-video">ভিডিও</option>
-              <option value="short">Shorts</option>
+              <option value="short">ছোট ভিডিও</option>
             </select>
             <select
               value={sort}
@@ -119,9 +122,12 @@ export function ExploreClient({
                     key={item.slug}
                     href={`/watch/${item.slug}/`}
                     title={item.title}
+                    websiteTitle={item.websiteTitle}
                     image={item.thumbnail}
                     durationSeconds={item.durationSeconds}
-                    meta={item.seriesTitle}
+                    meta={[item.language === "en" ? "ইংরেজি ভিডিও" : null, item.seriesTitle]
+                      .filter(Boolean)
+                      .join(" · ")}
                   />
                 ))}
             </div>
@@ -135,9 +141,12 @@ export function ExploreClient({
                     key={item.slug}
                     href={`/watch/${item.slug}/`}
                     title={item.title}
+                    websiteTitle={item.websiteTitle}
                     image={item.thumbnail}
                     durationSeconds={item.durationSeconds}
-                    meta={item.seriesTitle}
+                    meta={[item.language === "en" ? "ইংরেজি ভিডিও" : null, item.seriesTitle]
+                      .filter(Boolean)
+                      .join(" · ")}
                     portrait
                   />
                 ))}
@@ -146,7 +155,7 @@ export function ExploreClient({
         </>
       ) : (
         <p className="mt-10 max-w-lg text-[var(--text-secondary)]">
-          এই খোঁজে কোনো প্রকাশিত কাজ পাওয়া যায়নি। অন্য শব্দ বা সিরিজ বেছে দেখুন।
+          এই খোঁজে কোনো ভিডিও পাওয়া যায়নি। অন্য শব্দ বা সিরিজ দিয়ে আবার দেখুন।
         </p>
       )}
     </div>

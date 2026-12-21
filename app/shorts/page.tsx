@@ -1,11 +1,11 @@
 import { MediaCard } from "@/components/media/MediaCard";
 import { getPublishedShorts, getSeries, getVideo } from "@/lib/content/load";
-import { displayTitle } from "@/lib/format";
+import { languageLabel, siteTitle } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
-  title: "সংক্ষিপ্ত ভিডিও",
-  description: "House of Hikmah-এর প্রকাশিত Shorts।",
+  title: "এক মিনিটের শিক্ষা",
+  description: "অল্প সময়ে কুরআন, হাদিস ও জীবনের শিক্ষা নিয়ে ছোট ভিডিও।",
   path: "/shorts/",
 });
 
@@ -15,9 +15,9 @@ export default function ShortsPage() {
   return (
     <div className="wrap-wide pb-16">
       <div className="page-intro">
-        <h1 className="display">সংক্ষিপ্ত ভিডিও</h1>
+        <h1 className="display">এক মিনিটের শিক্ষা</h1>
         <p className="page-lead">
-          এগুলো মূল YouTube প্রকাশনার সংক্ষিপ্ত রূপ। এখানে কোনো স্বয়ংক্রিয় প্লেয়ার নেই।
+          অল্প সময়ে একটি আয়াত, একটি হাদিসের শিক্ষা, বা জীবনের একটি প্রশ্ন নিয়ে ছোট ভিডিও।
         </p>
       </div>
       <div className="media-grid media-grid-portrait mt-8">
@@ -29,9 +29,17 @@ export default function ShortsPage() {
               key={short.slug}
               href={`/watch/${short.slug}/`}
               title={short.title}
+              websiteTitle={short.websiteTitle}
               image={short.thumbnail}
               portrait
-              meta={related ? displayTitle(related.title) : series?.title}
+              meta={
+                [
+                  languageLabel(short.language),
+                  related ? siteTitle(related.title, related.websiteTitle) : series?.title,
+                ]
+                  .filter(Boolean)
+                  .join(" · ") || undefined
+              }
             />
           );
         })}

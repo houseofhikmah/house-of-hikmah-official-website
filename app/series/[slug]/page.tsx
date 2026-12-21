@@ -83,19 +83,20 @@ export default async function SeriesDetailPage({
       </section>
 
       <section className="wrap-wide py-12">
-        <h2 className="display text-3xl">শিক্ষার উদ্দেশ্য</h2>
+        <h2 className="display text-3xl">এই সিরিজে যা জানা যায়</h2>
         <p className="mt-3 max-w-3xl text-[var(--text-secondary)]">{series.purpose}</p>
       </section>
 
       {videos.length ? (
         <section className="wrap-wide pb-12">
-          <h2 className="display text-3xl">প্রকাশিত পর্ব</h2>
+          <h2 className="display text-3xl">এই সিরিজের ভিডিও</h2>
           <div className="media-grid media-grid-landscape mt-6">
             {videos.map((video) => (
               <MediaCard
                 key={video.slug}
                 href={`/watch/${video.slug}/`}
                 title={video.title}
+                websiteTitle={video.websiteTitle}
                 image={video.thumbnail}
                 durationSeconds={video.durationSeconds}
               />
@@ -107,7 +108,7 @@ export default async function SeriesDetailPage({
       {shorts.length ? (
         <section className="wrap-wide pb-12">
           <h2 className="display text-3xl">
-            {videos.length ? "সম্পর্কিত Shorts" : "প্রকাশিত Shorts"}
+            {videos.length ? "সম্পর্কিত ছোট ভিডিও" : "ছোট ভিডিও"}
           </h2>
           <div className="media-grid media-grid-portrait mt-6">
             {shorts.map((short) => (
@@ -115,6 +116,7 @@ export default async function SeriesDetailPage({
                 key={short.slug}
                 href={`/watch/${short.slug}/`}
                 title={short.title}
+                websiteTitle={short.websiteTitle}
                 image={short.thumbnail}
                 portrait
               />
@@ -127,8 +129,8 @@ export default async function SeriesDetailPage({
         <section className="wrap-wide pb-12">
           <p className="max-w-xl text-[var(--text-secondary)]">
             {shorts.length
-              ? "এই সংকলনে এখনো কোনো দীর্ঘ ভিডিও প্রকাশিত হয়নি।"
-              : "এই সংকলনে এখনো কোনো প্রকাশিত কাজ নেই।"}
+              ? "এই সিরিজে এখনো কোনো বড় ভিডিও প্রকাশিত হয়নি।"
+              : "এই সিরিজে এখনো কোনো ভিডিও নেই।"}
           </p>
         </section>
       ) : null}
@@ -136,7 +138,7 @@ export default async function SeriesDetailPage({
       {articles.length ? (
         <section className="paper py-12">
           <div className="wrap">
-            <h2 className="display text-3xl">সম্পর্কিত পাঠ</h2>
+            <h2 className="display text-3xl">আরও পড়ুন</h2>
             <ul className="mt-6 space-y-4">
               {articles.map((article) => (
                 <li key={article.slug}>
@@ -152,7 +154,7 @@ export default async function SeriesDetailPage({
 
       {studio.length ? (
         <section className="wrap py-12">
-          <h2 className="display text-3xl">স্টুডিও নোট</h2>
+          <h2 className="display text-3xl">নির্মাণের নেপথ্যে</h2>
           <ul className="mt-6 space-y-3">
             {studio.map((entry) => (
               <li key={entry.slug}>

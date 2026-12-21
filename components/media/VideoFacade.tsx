@@ -49,7 +49,7 @@ export function VideoFacade({
           ভিডিও চালান
         </button>
         <a href={youtubeWatchUrl(youtubeId)} className="player-youtube" rel="noreferrer">
-          YouTube-এ দেখুন
+          ইউটিউবে দেখুন
         </a>
       </div>
     </div>

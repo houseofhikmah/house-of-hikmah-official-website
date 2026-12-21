@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
   title: "গোপনীয়তা",
-  description: "House of Hikmah ওয়েবসাইটের গোপনীয়তা নীতি।",
+  description: "এই ওয়েবসাইট দর্শকের কোন তথ্য রাখে, আর কোন তথ্য রাখে না।",
   path: "/privacy/",
 });
 

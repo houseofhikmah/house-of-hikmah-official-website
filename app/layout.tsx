@@ -61,7 +61,7 @@ export default function RootLayout({
     >
       <body>
         <a className="skip-link" href="#main">
-          মূল বিষয়বস্তুতে যান
+          মূল লেখায় যান
         </a>
         <div className="site-shell">
           <SiteHeader />

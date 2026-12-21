@@ -306,12 +306,14 @@ function extractCreativeNotes(description: string | null) {
 }
 
 function writeJson(file: string, data: unknown) {
+  if (fs.existsSync(file)) return;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`);
 }
 
 function writeText(file: string, data: string) {
   if (!data.trim()) return;
+  if (fs.existsSync(file)) return;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${data.trim()}\n`);
 }

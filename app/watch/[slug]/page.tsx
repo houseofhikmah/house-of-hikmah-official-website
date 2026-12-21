@@ -13,9 +13,10 @@ import {
   getVideo,
 } from "@/lib/content/load";
 import {
-  displayTitle,
   formatDateBn,
   formatDuration,
+  languageLabel,
+  siteTitle,
   youtubeWatchUrl,
 } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -38,8 +39,8 @@ export async function generateMetadata({
   const item = video ?? short;
   if (!item) return {};
   return pageMetadata({
-    title: displayTitle(item.title),
-    description: item.overview?.slice(0, 160) || displayTitle(item.title),
+    title: siteTitle(item.title, item.websiteTitle),
+    description: item.overview?.slice(0, 160) || siteTitle(item.title, item.websiteTitle),
     path: `/watch/${item.slug}/`,
     image: item.thumbnail,
   });
@@ -62,8 +63,8 @@ export default async function WatchPage({
       <article className="wrap py-10">
         <Breadcrumbs
           items={[
-            { href: "/shorts/", label: "সংক্ষিপ্ত ভিডিও" },
-            { label: displayTitle(short.title) },
+            { href: "/shorts/", label: "এক মিনিটের শিক্ষা" },
+            { label: siteTitle(short.title, short.websiteTitle) },
           ]}
         />
         <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,20rem)_1fr]">
@@ -71,16 +72,21 @@ export default async function WatchPage({
             {short.youtubeId ? (
               <VideoFacade
                 youtubeId={short.youtubeId}
-                title={displayTitle(short.title)}
+                title={siteTitle(short.title, short.websiteTitle)}
                 poster={short.thumbnail}
                 portrait
               />
             ) : null}
           </div>
           <div>
-            <h1 className="display text-4xl">{displayTitle(short.title)}</h1>
+            <h1 className="display text-4xl">{siteTitle(short.title, short.websiteTitle)}</h1>
             <p className="watch-meta">
-              {[formatDateBn(short.publishedAt), formatDuration(short.durationSeconds), series?.title]
+              {[
+                languageLabel(short.language),
+                formatDateBn(short.publishedAt),
+                formatDuration(short.durationSeconds),
+                series?.title,
+              ]
                 .filter(Boolean)
                 .join(" · ")}
             </p>
@@ -92,13 +98,13 @@ export default async function WatchPage({
             {related ? (
               <p className="mt-6">
                 মূল ভিডিও:{" "}
-                <a href={`/watch/${related.slug}/`}>{displayTitle(related.title)}</a>
+                <a href={`/watch/${related.slug}/`}>{siteTitle(related.title, related.websiteTitle)}</a>
               </p>
             ) : null}
             {short.youtubeId ? (
               <p className="mt-4">
                 <a href={youtubeWatchUrl(short.youtubeId)} rel="noreferrer">
-                  YouTube-এ দেখুন
+                  ইউটিউবে দেখুন
                 </a>
               </p>
             ) : null}
@@ -132,8 +138,8 @@ export default async function WatchPage({
         data={{
           "@context": "https://schema.org",
           "@type": "VideoObject",
-          name: displayTitle(video.title),
-          description: video.overview ?? displayTitle(video.title),
+          name: siteTitle(video.title, video.websiteTitle),
+          description: video.overview ?? siteTitle(video.title, video.websiteTitle),
           thumbnailUrl: video.thumbnail ?? undefined,
           uploadDate: video.publishedAt ?? undefined,
           duration: video.durationSeconds ? `PT${video.durationSeconds}S` : undefined,
@@ -144,29 +150,34 @@ export default async function WatchPage({
           items={[
             { href: "/explore/", label: "ভিডিও" },
             ...(series ? [{ href: `/series/${series.slug}/`, label: series.title }] : []),
-            { label: displayTitle(video.title) },
+            { label: siteTitle(video.title, video.websiteTitle) },
           ]}
         />
         <div className="mt-5">
           {video.youtubeId ? (
             <VideoFacade
               youtubeId={video.youtubeId}
-              title={displayTitle(video.title)}
+              title={siteTitle(video.title, video.websiteTitle)}
               poster={video.thumbnail ?? video.heroImage}
             />
           ) : null}
         </div>
         <div id="details">
-          <h1 className="display watch-title">{displayTitle(video.title)}</h1>
+          <h1 className="display watch-title">{siteTitle(video.title, video.websiteTitle)}</h1>
           <p className="watch-meta">
-            {[formatDateBn(video.publishedAt), formatDuration(video.durationSeconds), series?.title]
+            {[
+              languageLabel(video.language),
+              formatDateBn(video.publishedAt),
+              formatDuration(video.durationSeconds),
+              series?.title,
+            ]
               .filter(Boolean)
               .join(" · ")}
           </p>
           {video.youtubeId ? (
             <p className="mt-3">
               <a href={youtubeWatchUrl(video.youtubeId)} rel="noreferrer">
-                YouTube-এ দেখুন
+                ইউটিউবে দেখুন
               </a>
             </p>
           ) : null}
@@ -176,7 +187,7 @@ export default async function WatchPage({
       {video.overview ? (
         <section className="paper py-12">
           <div className="wrap">
-            <h2 className="display text-3xl">এই পর্ব সম্পর্কে</h2>
+            <h2 className="display text-3xl">ভিডিওটি সম্পর্কে</h2>
             <div className="mt-5">
               <MarkdownBody content={video.overview} />
             </div>
@@ -186,7 +197,7 @@ export default async function WatchPage({
 
       {video.research ? (
         <section className="wrap py-12">
-          <h2 className="display text-3xl">গবেষণা ও সূত্র</h2>
+          <h2 className="display text-3xl">তথ্যসূত্র</h2>
           <div className="mt-5">
             <MarkdownBody content={video.research} invert />
           </div>
@@ -195,7 +206,7 @@ export default async function WatchPage({
 
       {video.creativeNotes ? (
         <section className="wrap py-4 pb-12">
-          <h2 className="display text-3xl">আমাদের সৃজনশীল অবদান ও সীমা</h2>
+          <h2 className="display text-3xl">এই ভিডিও কীভাবে তৈরি হয়েছে</h2>
           <div className="mt-5">
             <MarkdownBody content={video.creativeNotes} invert />
           </div>
@@ -204,7 +215,7 @@ export default async function WatchPage({
 
       {video.production ? (
         <section className="wrap pb-12">
-          <h2 className="display text-3xl">এই পর্বের নির্মাণ</h2>
+          <h2 className="display text-3xl">নির্মাণের তথ্য</h2>
           <div className="mt-5">
             <MarkdownBody content={video.production} invert />
           </div>
@@ -213,9 +224,9 @@ export default async function WatchPage({
 
       {creditEntries.length ? (
         <section className="wrap pb-12">
-          <h2 className="display text-3xl">Creative Passport</h2>
+          <h2 className="display text-3xl">নির্মাণে যা জানা গেছে</h2>
           <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
-            এটি কোনো সনদ বা তৃতীয় পক্ষের অনুমোদন নয়। এখানে কেবল যাচাইকৃত নির্মাণতথ্য রাখা হয়।
+            এখানে কেবল যাচাই করা নির্মাণতথ্য রাখা হয়।
           </p>
           <dl className="mt-6 grid gap-4 md:grid-cols-2">
             {creditEntries.map(([key, value]) => (
@@ -233,7 +244,7 @@ export default async function WatchPage({
       {relatedArticles.length ? (
         <section className="paper py-12">
           <div className="wrap">
-            <h2 className="display text-3xl">সম্পর্কিত পাঠ</h2>
+            <h2 className="display text-3xl">আরও পড়ুন</h2>
             <ul className="mt-5 space-y-3">
               {relatedArticles.map((article) => (
                 <li key={article.slug}>
@@ -247,13 +258,14 @@ export default async function WatchPage({
 
       {relatedShorts.length ? (
         <section className="wrap-wide py-12">
-          <h2 className="display text-3xl">সম্পর্কিত Shorts</h2>
+          <h2 className="display text-3xl">সম্পর্কিত ছোট ভিডিও</h2>
           <div className="media-grid media-grid-portrait mt-6">
             {relatedShorts.map((item) => (
               <MediaCard
                 key={item.slug}
                 href={`/watch/${item.slug}/`}
                 title={item.title}
+                websiteTitle={item.websiteTitle}
                 image={item.thumbnail}
                 portrait
               />
@@ -264,13 +276,14 @@ export default async function WatchPage({
 
       {relatedVideos.length ? (
         <section className="wrap-wide pb-16">
-          <h2 className="display text-3xl">সম্পর্কিত পর্ব</h2>
+          <h2 className="display text-3xl">সম্পর্কিত ভিডিও</h2>
           <div className="media-grid media-grid-landscape mt-6">
             {relatedVideos.map((item) => (
               <MediaCard
                 key={item.slug}
                 href={`/watch/${item.slug}/`}
                 title={item.title}
+                websiteTitle={item.websiteTitle}
                 image={item.thumbnail}
                 durationSeconds={item.durationSeconds}
               />

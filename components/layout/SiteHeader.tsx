@@ -9,8 +9,8 @@ const links = [
   { href: "/", label: "হোম" },
   { href: "/explore/", label: "ভিডিও" },
   { href: "/series/", label: "সিরিজ" },
-  { href: "/library/", label: "জ্ঞানভাণ্ডার" },
-  { href: "/studio/", label: "আমাদের স্টুডিও" },
+  { href: "/library/", label: "পড়ার জায়গা" },
+  { href: "/studio/", label: "নির্মাণের নেপথ্যে" },
   { href: "/about/", label: "আমাদের সম্পর্কে" },
 ];
 

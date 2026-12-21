@@ -4,7 +4,7 @@
 
 House of Hikmah is an independent Bengali educational media studio. The site should feel cinematic, warm, intellectual, and trustworthy.
 
-Primary line: গবেষণা। চিন্তা। সৃজনশীলতা। জ্ঞান।
+Primary line: জানার আনন্দে, হিকমাহর সন্ধানে।
 
 ## Color tokens
 
@@ -103,7 +103,7 @@ Short collections of three or fewer landscape titles, or four or fewer Shorts, r
 
 A series with one published long video renders as an editorial feature: still, title, published subtitle, and the first overview line.
 
-The featured homepage film is not repeated as the first card of সর্বশেষ প্রকাশনা.
+The featured homepage film is not repeated as the first card of নতুন যা এসেছে.
 
 On a series page whose artwork is a letterboxed Shorts frame, the portrait still sits beside the title so the series name remains visible.
 
