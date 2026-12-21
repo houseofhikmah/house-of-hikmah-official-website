@@ -5,7 +5,7 @@ Imported from the public YouTube channel `https://www.youtube.com/@House-Of-Hikm
 ## Already imported
 
 - Channel URL and handle
-- 15 published long videos with verified IDs, dates, durations, and thumbnails
+- 16 published long videos with verified IDs, dates, durations, and thumbnails
 - 15 published Shorts with verified IDs, dates, durations, and thumbnails
 - Playlist-based series: কুরআনের গল্প, সহিহ হাদিসের গল্প, কুরআনের বিস্ময় ও ব্যাখ্যা, হিজরি মাস, সংক্ষিপ্ত শিক্ষা
 - Brand mark files in `public/brand/`

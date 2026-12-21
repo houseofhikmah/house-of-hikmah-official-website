@@ -7,6 +7,7 @@ const publicRoutes = [
   "/series/",
   "/series/quran-stories/",
   "/watch/allahs-blessing-iron/",
+  "/watch/fifty-nights-wait/",
   "/shorts/",
   "/library/",
   "/library/iron-quran-and-creation/",

@@ -31,6 +31,14 @@ const videoCatalog: Record<
     featured?: boolean;
   }
 > = {
+  JFs9AUDTxXc: {
+    slug: "fifty-nights-wait",
+    series: "hadith-stories",
+    subtitle: "৫০ রাতের অপেক্ষা",
+    tags: ["হাদিস", "তওবা", "কাব ইবনে মালিক", "সূরা আত-তাওবা"],
+    relatedShorts: [],
+    relatedVideos: ["the-way-back", "one-share-allahs-mercy"],
+  },
   pOEBrpEK1kE: {
     slug: "allahs-blessing-iron",
     series: "quran-explained",
@@ -120,7 +128,7 @@ const videoCatalog: Record<
     subtitle: "এত গুনাহের পরও কি আল্লাহ ক্ষমা করবেন?",
     tags: ["হাদিস", "তওবা", "ক্ষমা"],
     relatedShorts: [],
-    relatedVideos: ["one-share-allahs-mercy", "hidden-charity"],
+    relatedVideos: ["fifty-nights-wait", "one-share-allahs-mercy", "hidden-charity"],
   },
   "8woZmdC3xXk": {
     slug: "hidden-charity",
