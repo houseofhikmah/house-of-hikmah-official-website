@@ -1,0 +1,12 @@
+---
+description: Prevent fabricated House of Hikmah content and production claims
+alwaysApply: true
+---
+
+# Content honesty
+
+- Import only verified YouTube IDs, dates, titles, and local assets.
+- If a field is unknown, leave it empty or omit the section.
+- Creative Passport fields appear only when `credits.json` contains verified values.
+- Do not present drafts, planned series, or development fixtures on the production site.
+- Do not claim institutional affiliation, certification, awards, or YouTube monetization approval.

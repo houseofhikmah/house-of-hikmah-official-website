@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" fill="none">
+  <defs>
+    <linearGradient id="g" x1="70" y1="30" x2="320" y2="360">
+      <stop offset="0%" stop-color="#FFE9A8"/>
+      <stop offset="22%" stop-color="#F0C35A"/>
+      <stop offset="55%" stop-color="#D4922E"/>
+      <stop offset="82%" stop-color="#B87428"/>
+      <stop offset="100%" stop-color="#8A5520"/>
+    </linearGradient>
+    <linearGradient id="gt" x1="200" y1="360" x2="200" y2="470">
+      <stop offset="0%" stop-color="#FFE9A8"/>
+      <stop offset="50%" stop-color="#E5A63C"/>
+      <stop offset="100%" stop-color="#B87428"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="36%" r="46%">
+      <stop offset="0%" stop-color="rgba(255,220,140,0.55)"/>
+      <stop offset="45%" stop-color="rgba(212,146,46,0.18)"/>
+      <stop offset="100%" stop-color="rgba(212,146,46,0)"/>
+    </radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <ellipse cx="200" cy="165" rx="145" ry="150" fill="url(#glow)"/>
+
+  <!-- pointed mihrab arch -->
+  <path d="M88 228
+           C88 155 118 82 200 54
+           C282 82 312 155 312 228"
+        stroke="url(#g)" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <path d="M182 66 L200 40 L218 66"
+        stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- glowing pillar / alif -->
+  <g filter="url(#soft)">
+    <path d="M200 86
+             L222 108
+             L222 226
+             Q222 246 200 246
+             Q178 246 178 226
+             L178 108 Z"
+          fill="url(#g)"/>
+    <path d="M192 102 L208 102 L208 190 Q208 204 200 204 Q192 204 192 190 Z"
+          fill="#FFF6D8" opacity="0.38"/>
+  </g>
+
+  <!-- open book with layered pages -->
+  <path d="M78 248
+           C124 222 168 222 200 244
+           C232 222 276 222 322 248
+           L308 310
+           C266 284 230 284 200 306
+           C170 284 134 284 92 310 Z"
+        fill="url(#g)"/>
+  <!-- page folds -->
+  <path d="M96 268 C132 248 170 248 198 264"
+        stroke="#FFF1C8" stroke-width="3.5" opacity="0.45" fill="none"/>
+  <path d="M202 264 C230 248 268 248 304 268"
+        stroke="#FFF1C8" stroke-width="3.5" opacity="0.45" fill="none"/>
+  <path d="M90 288 C130 268 166 268 196 286"
+        stroke="#8A5520" stroke-width="3" opacity="0.4" fill="none"/>
+  <path d="M204 286 C234 268 270 268 310 288"
+        stroke="#8A5520" stroke-width="3" opacity="0.4" fill="none"/>
+  <path d="M200 244 L200 306" stroke="#6B4423" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+  <!-- outer page edges -->
+  <path d="M84 256 C120 236 160 236 196 252" stroke="#C4893A" stroke-width="2.5" opacity="0.55" fill="none"/>
+  <path d="M204 252 C240 236 280 236 316 256" stroke="#C4893A" stroke-width="2.5" opacity="0.55" fill="none"/>
+
+  <!-- wordmark -->
+  <text x="200" y="378" text-anchor="middle" fill="url(#gt)"
+        font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
+        font-size="26" font-weight="600" letter-spacing="7">HOUSE OF</text>
+  <text x="200" y="438" text-anchor="middle" fill="url(#gt)"
+        font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
+        font-size="50" font-weight="800" letter-spacing="9">HIKMAH</text>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "id": "SER-REMINDERS",
+  "slug": "islamic-reminders",
+  "title": "সংক্ষিপ্ত শিক্ষা",
+  "titleEn": "Short reminders",
+  "overview": "স্বল্পদৈর্ঘ্য ভিডিওতে কুরআনের আয়াত ও জীবনঘনিষ্ঠ শিক্ষার সংক্ষিপ্ত উপস্থাপন।",
+  "purpose": "মূল ভিডিও বা স্বাধীন সংক্ষিপ্ত শিক্ষার মাধ্যমে একটি নির্দিষ্ট আয়াত বা চিন্তার দিকে দৃষ্টি ফেরানো।",
+  "status": "published",
+  "artwork": "/thumbnails/W46ZQJSevEc.webp",
+  "youtubePlaylistId": null,
+  "order": 5
+}

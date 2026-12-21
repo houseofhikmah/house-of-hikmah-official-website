@@ -1,0 +1,27 @@
+{
+  "id": "HOH-VID-WkVdtVZjiuk",
+  "slug": "mercy",
+  "title": "Mercy | A Cinematic Short Film from Sahih Al Bukhari & Sahih Muslim | An Authentic Hadith Short Film",
+  "subtitle": "একটি তৃষ্ণার্ত কুকুর ও একটি দয়ার কাজ",
+  "language": "bn",
+  "series": "hadith-stories",
+  "episode": null,
+  "type": "long-video",
+  "youtubeId": "WkVdtVZjiuk",
+  "durationSeconds": 108,
+  "publishedAt": "2026-07-26T09:33:30-07:00",
+  "status": "published",
+  "featured": false,
+  "thumbnail": "/thumbnails/WkVdtVZjiuk.webp",
+  "heroImage": "/thumbnails/WkVdtVZjiuk.webp",
+  "tags": [
+    "হাদিস",
+    "রহমত",
+    "দয়া"
+  ],
+  "relatedShorts": [],
+  "relatedVideos": [
+    "thirsty-dog",
+    "one-share-allahs-mercy"
+  ]
+}

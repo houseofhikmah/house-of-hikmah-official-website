@@ -1,26 +1,317 @@
 @import "tailwindcss";
+@source "../app/**/*.{ts,tsx}";
+@source "../components/**/*.{ts,tsx}";
+@source "../lib/**/*.{ts,tsx}";
+
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #16110c;
+  --bg-secondary: #221a14;
+  --bg-editorial: #fff3dc;
+  --bg-editorial-deep: #f3e2c0;
+  --text-primary: #f7ead4;
+  --text-secondary: #d8c3a4;
+  --text-muted: #b39a7c;
+  --text-on-paper: #2a1c12;
+  --text-on-paper-muted: #6a4d34;
+  --accent: #f2b34d;
+  --accent-strong: #dc9143;
+  --interactive: #e8c79a;
+  --border: rgba(232, 199, 154, 0.18);
+  --border-paper: rgba(80, 50, 30, 0.16);
+  --focus: #f2b34d;
+  --overlay: linear-gradient(
+    90deg,
+    rgba(22, 17, 12, 0.92) 0%,
+    rgba(22, 17, 12, 0.72) 42%,
+    rgba(22, 17, 12, 0.18) 100%
+  );
+  --cream: #fff3dc;
+  --sand: #e8c79a;
+  --peach: #f3b98b;
+  --gold: #f2b34d;
+  --amber: #dc9143;
+  --terracotta: #c47650;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --space-section: clamp(3.5rem, 8vw, 7rem);
+  --header-h: 4.25rem;
+  --measure: 42rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-paper: var(--bg-editorial);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-bn-sans);
+  --font-serif: var(--font-bn-serif);
+  --font-arabic: var(--font-arabic);
+  --font-latin: var(--font-latin);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-bn-sans), "Noto Sans Bengali", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+}
+
+.brand-mark {
+  display: block;
+  height: 2.35rem;
+  width: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 80;
+  background: var(--accent);
+  color: #1a120c;
+  padding: 0.6rem 1rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrap {
+  width: min(1180px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.wrap-wide {
+  width: min(1360px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.display {
+  font-family: var(--font-bn-serif), "Noto Serif Bengali", serif;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.latin {
+  font-family: var(--font-latin), Georgia, serif;
+}
+
+.arabic {
+  font-family: var(--font-arabic), "Noto Naskh Arabic", serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 2;
+}
+
+.paper {
+  background: var(--bg-editorial);
+  color: var(--text-on-paper);
+}
+
+.paper .muted,
+.muted {
+  color: var(--text-muted);
+}
+
+.paper .muted {
+  color: var(--text-on-paper-muted);
+}
+
+.breadcrumbs {
+  color: var(--text-muted);
+}
+
+.paper .breadcrumbs {
+  color: var(--text-on-paper-muted);
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.rail-section {
+  padding-block: 2.75rem 0.5rem;
+}
+
+.hero-stage {
+  background:
+    radial-gradient(1200px 480px at 88% 18%, rgba(242, 179, 77, 0.08), transparent 58%),
+    var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-still {
+  display: block;
+  overflow: hidden;
+  background: #0f0c09;
+}
+
+.hero-still img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.kickerless-title {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.85rem;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease),
+    border-color 180ms var(--ease);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #1b130c;
+}
+
+.btn-primary:hover {
+  background: #f6c56d;
+}
+
+.btn-ghost {
+  border-color: rgba(247, 234, 212, 0.35);
+  color: var(--text-primary);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+}
+
+.media-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.media-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #2a2118;
+  transition: transform 280ms var(--ease);
+}
+
+.media-card p.display {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.media-card:hover img,
+.media-card:focus-visible img {
+  transform: scale(1.03);
+}
+
+.portrait-card img {
+  aspect-ratio: 9 / 16;
+}
+
+.hairline {
+  height: 1px;
+  background: var(--border);
+  border: 0;
+}
+
+.prose-bn {
+  max-width: var(--measure);
+  font-size: 1.125rem;
+  line-height: 1.9;
+}
+
+.prose-bn h2,
+.prose-bn h3 {
+  font-family: var(--font-bn-serif), serif;
+  line-height: 1.35;
+  margin-top: 2rem;
+}
+
+.prose-bn a {
+  color: #8a4b28;
+  text-underline-offset: 0.18em;
+}
+
+.prose-invert a {
+  color: var(--accent);
+}
+
+.prose-bn blockquote {
+  margin: 1.5rem 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--terracotta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrap,
+  .wrap-wide {
+    width: min(100% - 1.25rem, 1180px);
+  }
 }

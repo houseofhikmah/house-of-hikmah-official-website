@@ -1,0 +1,15 @@
+---
+description: Keep House of Hikmah UI changes inside the established design system
+globs: **/*.{tsx,css,md}
+alwaysApply: true
+---
+
+# House of Hikmah design rule
+
+Future UI changes must follow `DESIGN.md` and `.cursor/skills/house-of-hikmah-design/SKILL.md`.
+
+- Keep the cinematic dark media surfaces and warm paper editorial surfaces.
+- Use the existing brand tokens. Do not introduce purple/blue gradients, glassmorphism, or generic card grids.
+- Public-facing copy stays Bengali. Do not add uppercase English kickers above every section.
+- Do not invent content, credits, or production evidence to fill a layout.
+- Adding a video, series, article, Short, or Studio note must not require page-component changes.

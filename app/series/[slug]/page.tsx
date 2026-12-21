@@ -1,0 +1,149 @@
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/editorial/Breadcrumbs";
+import { MediaCard } from "@/components/media/MediaCard";
+import {
+  getArticles,
+  getPublishedSeries,
+  getSeries,
+  getStudioEntries,
+  shortsForSeries,
+  videosForSeries,
+} from "@/lib/content/load";
+import { pageMetadata } from "@/lib/seo/metadata";
+
+export function generateStaticParams() {
+  return getPublishedSeries().map((item) => ({ slug: item.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const series = getSeries(slug);
+  if (!series) return {};
+  return pageMetadata({
+    title: series.title,
+    description: series.overview,
+    path: `/series/${series.slug}/`,
+    image: series.artwork,
+  });
+}
+
+export default async function SeriesDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const series = getSeries(slug);
+  if (!series) notFound();
+
+  const videos = videosForSeries(series.slug);
+  const shorts = shortsForSeries(series.slug);
+  const articles = getArticles().filter((article) =>
+    article.relatedVideos.some((videoSlug) => videos.some((video) => video.slug === videoSlug)),
+  );
+  const studio = getStudioEntries().filter((entry) =>
+    entry.relatedVideos.some((videoSlug) => videos.some((video) => video.slug === videoSlug)),
+  );
+
+  return (
+    <div>
+      <section className="hero-stage">
+        <div className="wrap-wide grid items-center gap-10 py-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+          <div className="max-w-xl">
+            <Breadcrumbs items={[{ href: "/series/", label: "সিরিজ" }, { label: series.title }]} />
+            <h1 className="display mt-4 text-[clamp(2.2rem,5vw,3.8rem)]">{series.title}</h1>
+            <p className="mt-4 text-lg text-[var(--text-secondary)]">{series.overview}</p>
+          </div>
+          {series.artwork ? (
+            <Image
+              src={series.artwork}
+              alt=""
+              width={1280}
+              height={720}
+              className="aspect-video w-full object-cover"
+              priority
+            />
+          ) : null}
+        </div>
+      </section>
+
+      <section className="wrap-wide py-12">
+        <h2 className="display text-3xl">শিক্ষার উদ্দেশ্য</h2>
+        <p className="mt-3 max-w-3xl text-[var(--text-secondary)]">{series.purpose}</p>
+      </section>
+
+      <section className="wrap-wide pb-12">
+        <h2 className="display text-3xl">প্রকাশিত পর্ব</h2>
+        {videos.length ? (
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {videos.map((video) => (
+              <MediaCard
+                key={video.slug}
+                href={`/watch/${video.slug}/`}
+                title={video.title}
+                image={video.thumbnail}
+                durationSeconds={video.durationSeconds}
+              />
+            ))}
+          </div>
+        ) : (
+          <p className="mt-4 text-[var(--text-secondary)]">
+            এই সংকলনে এখনো কোনো দীর্ঘ ভিডিও প্রকাশিত হয়নি।
+          </p>
+        )}
+      </section>
+
+      {shorts.length ? (
+        <section className="wrap-wide pb-12">
+          <h2 className="display text-3xl">সম্পর্কিত Shorts</h2>
+          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5">
+            {shorts.map((short) => (
+              <MediaCard
+                key={short.slug}
+                href={`/watch/${short.slug}/`}
+                title={short.title}
+                image={short.thumbnail}
+                portrait
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {articles.length ? (
+        <section className="paper py-12">
+          <div className="wrap">
+            <h2 className="display text-3xl">সম্পর্কিত পাঠ</h2>
+            <ul className="mt-6 space-y-4">
+              {articles.map((article) => (
+                <li key={article.slug}>
+                  <a href={`/library/${article.slug}/`} className="display text-2xl">
+                    {article.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {studio.length ? (
+        <section className="wrap py-12">
+          <h2 className="display text-3xl">স্টুডিও নোট</h2>
+          <ul className="mt-6 space-y-3">
+            {studio.map((entry) => (
+              <li key={entry.slug}>
+                <a href={`/studio/${entry.slug}/`}>{entry.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </div>
+  );
+}
