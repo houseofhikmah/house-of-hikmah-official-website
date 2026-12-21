@@ -44,7 +44,12 @@ export function VideoFacade({
       ) : null}
       <div className="player-scrim" />
       <div className="player-actions">
-        <button type="button" className="play-control" onClick={() => setActive(true)}>
+        <button
+          id={portrait ? undefined : "watch-play"}
+          type="button"
+          className="play-control"
+          onClick={() => setActive(true)}
+        >
           <span className="play-control-mark" aria-hidden="true" />
           ভিডিও চালান
         </button>

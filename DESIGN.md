@@ -96,6 +96,7 @@ Target WCAG 2.2 AA:
 - `SiteHeader` / `SiteFooter` / `MobileNav`
 - `MediaRail` / `MediaCard` / `MediaStill`
 - `VideoFacade` click-to-load YouTube
+- Watch details: synopsis, source chips, study sections
 - `MarkdownBody` for articles and notes
 - Paper surfaces for library, studio articles, and policies
 

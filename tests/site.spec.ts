@@ -55,8 +55,22 @@ test("series filter works", async ({ page }) => {
 test("video facade loads on click", async ({ page }) => {
   await page.goto("/watch/allahs-blessing-iron/");
   await expect(page.locator("iframe")).toHaveCount(0);
-  await page.getByRole("button", { name: "ভিডিও চালান" }).click();
+  await page.locator(".player-actions").getByRole("button", { name: "ভিডিও চালান" }).click();
   await expect(page.locator("iframe")).toHaveCount(1);
+});
+
+test("watch details show sources and synopsis", async ({ page }) => {
+  await page.goto("/watch/people-of-thamud/");
+  await expect(page.getByRole("heading", { name: "আল্লাহ কেন সামূদ জাতিকে ধ্বংস করেছিলেন?" })).toBeVisible();
+  await expect(page.getByText("কুরআনের গল্প").first()).toBeVisible();
+  await expect(
+    page.locator("#sources").getByRole("link", { name: "সূরা আল-আ‘রাফ 7:73–79" }),
+  ).toBeVisible();
+  await expect(page.locator("#details").getByText("নিদর্শন হিসেবে এসেছিল এক বিশেষ উটনী")).toHaveCount(0);
+  await page.getByRole("button", { name: "আরও পড়ুন" }).click();
+  await expect(
+    page.locator("#details").getByText("নিদর্শন হিসেবে এসেছিল এক বিশেষ উটনী"),
+  ).toBeVisible();
 });
 
 test("related shorts appear on the Rajab episode", async ({ page }) => {

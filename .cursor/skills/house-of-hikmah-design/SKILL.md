@@ -33,7 +33,7 @@ Independent Bengali educational media initiative. The site is a digital home for
 ## Layout
 
 - Homepage: featured still + discovery rails + one editorial paper section + studio notes
-- Watch page: player facade, overview, sources, related work
+- Watch page: full-width player, episode details, sources, scripture references, related work
 - Library and policies: paper reading layout
 
 ## Responsive
